@@ -654,6 +654,176 @@
     .element-feedback.success { color: var(--jade); }
     .element-feedback.error { color: #e6a18b; }
 
+    .gate {
+      margin-top: 20px;
+      padding: clamp(22px, 4vw, 36px);
+      animation: emerge .6s ease-out both;
+    }
+
+    .gate h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 400;
+    }
+
+    .gate-intro {
+      max-width: 650px;
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .gate-scene {
+      position: relative;
+      display: grid;
+      min-height: 270px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(201, 218, 183, .12);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 50% 86%, rgba(108, 151, 110, .16), transparent 42%),
+        linear-gradient(180deg, rgba(6, 14, 13, .72), rgba(16, 29, 24, .56));
+    }
+
+    .gate-doorway {
+      position: absolute;
+      inset: 20px 29% 27px;
+      background: radial-gradient(ellipse, rgba(5, 12, 10, .96), #101b18 72%);
+      box-shadow: 0 0 30px rgba(0, 0, 0, .7);
+    }
+
+    .gate-panels {
+      position: absolute;
+      z-index: 1;
+      top: 19px;
+      bottom: 39px;
+      left: 16%;
+      display: flex;
+      width: 68%;
+      border: 2px solid #827d60;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .5);
+    }
+
+    .gate-panel {
+      position: relative;
+      flex: 1;
+      border: 1px solid rgba(224, 206, 153, .22);
+      background:
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(21, 33, 28, .43) 32px 35px),
+        linear-gradient(115deg, #555847, #343d34 48%, #434638);
+      transition: transform .8s cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .gate-panel::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(223, 212, 171, .18);
+    }
+
+    .gate-panel.left { border-right: 1px solid rgba(231, 201, 130, .55); }
+    .gate-panel.right { border-left: 1px solid rgba(231, 201, 130, .55); }
+
+    .gate-locks {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(74px, 96px));
+      gap: clamp(8px, 2vw, 18px);
+    }
+
+    .gate-seal {
+      display: grid;
+      min-height: 82px;
+      place-items: center;
+      align-content: center;
+      gap: 5px;
+      border: 1px solid rgba(211, 199, 157, .52);
+      border-radius: 4px;
+      color: #c1b895;
+      background: linear-gradient(145deg, rgba(61, 70, 56, .97), rgba(34, 47, 39, .98));
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, .55), 0 3px 9px rgba(0, 0, 0, .4);
+      transition: color .4s, border-color .4s, background .4s, box-shadow .4s;
+    }
+
+    .gate-seal-symbol {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .gate-seal-name {
+      color: #a7ad99;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .gate-seal.active {
+      border-color: #b6efad;
+      color: #efffd3;
+      background: linear-gradient(145deg, #39734b, #214b3b);
+      box-shadow: 0 0 22px rgba(138, 230, 151, .62), inset 0 0 15px rgba(194, 255, 180, .28);
+    }
+
+    .gate-seal.active .gate-seal-name { color: #d8f3c9; }
+
+    .gate-pathway {
+      position: absolute;
+      z-index: 0;
+      right: 40%;
+      bottom: 0;
+      left: 40%;
+      height: 0;
+      opacity: 0;
+      background: linear-gradient(0deg, rgba(146, 224, 147, .34), rgba(165, 203, 121, .08), transparent);
+      filter: blur(7px);
+      transition: height .8s ease, opacity .65s ease;
+    }
+
+    .gate-scene.unlocking { animation: gate-rumble .1s linear 10; }
+
+    .gate-scene.unlocked .gate-panel.left { transform: translateX(-24%); }
+    .gate-scene.unlocked .gate-panel.right { transform: translateX(24%); }
+    .gate-scene.unlocked .gate-pathway { height: 70%; opacity: 1; }
+
+    .pathway-label {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 52px;
+      left: 0;
+      color: #d7edb5;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .16em;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(153, 229, 147, .9);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .5s .55s, transform .5s .55s;
+    }
+
+    .gate-scene.unlocked .pathway-label {
+      opacity: .95;
+      transform: translateY(0);
+    }
+
+    @keyframes gate-rumble {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+    }
+
+    .gate-feedback {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: #bbc7b6;
+      font-size: 12px;
+    }
+
+    .gate-feedback.success { color: var(--jade); }
+
     .footer-note {
       padding: 0 20px 24px;
       color: rgba(190, 202, 184, .55);
@@ -686,10 +856,19 @@
       .element-choices { grid-template-columns: 1fr; }
       .element-choice { display: grid; grid-template-columns: minmax(80px, .7fr) 1fr; align-items: center; gap: 12px; }
       .element-name { margin: 0; }
+      .gate-panels { left: 7%; width: 86%; }
+      .gate-doorway { right: 24%; left: 24%; }
+      .gate-locks { grid-template-columns: repeat(3, minmax(64px, 82px)); gap: 7px; }
+      .gate-seal { min-height: 74px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
@@ -762,6 +941,36 @@
 
           <p class="message" id="message" aria-live="polite">The mechanism waits for sunlight.</p>
         </aside>
+      </section>
+
+      <section class="panel gate" id="gate" aria-labelledby="gate-title" hidden>
+        <p class="eyebrow">The elemental lock</p>
+        <h2 id="gate-title">A seal carved in stone</h2>
+        <p class="gate-intro">Three jade blocks answer to different spectral signatures. Match the tablet's absorption lines to wake the correct seal.</p>
+        <div class="gate-scene" id="gate-scene" aria-label="Stone gate with Sodium, Hydrogen, and Helium seals">
+          <div class="gate-doorway" aria-hidden="true"></div>
+          <div class="gate-panels" aria-hidden="true">
+            <div class="gate-panel left"></div>
+            <div class="gate-panel right"></div>
+          </div>
+          <div class="gate-locks">
+            <div class="gate-seal" data-gate-element="sodium">
+              <span class="gate-seal-symbol" aria-hidden="true">Na</span>
+              <span class="gate-seal-name">Sodium</span>
+            </div>
+            <div class="gate-seal" data-gate-element="hydrogen">
+              <span class="gate-seal-symbol" aria-hidden="true">H</span>
+              <span class="gate-seal-name">Hydrogen</span>
+            </div>
+            <div class="gate-seal" data-gate-element="helium">
+              <span class="gate-seal-symbol" aria-hidden="true">He</span>
+              <span class="gate-seal-name">Helium</span>
+            </div>
+          </div>
+          <div class="gate-pathway" aria-hidden="true"></div>
+          <div class="pathway-label" aria-hidden="true">PATHWAY REVEALED</div>
+        </div>
+        <p class="gate-feedback" id="gate-feedback" aria-live="polite">The stones are still. Match the spectrum to release the seal.</p>
       </section>
 
       <section class="panel dispersion" id="dispersion" aria-labelledby="dispersion-title" hidden>
@@ -851,9 +1060,13 @@
       const message = document.getElementById("message");
       const dispersion = document.getElementById("dispersion");
       const puzzle = document.getElementById("puzzle");
+      const gate = document.getElementById("gate");
+      const gateScene = document.getElementById("gate-scene");
+      const gateFeedback = document.getElementById("gate-feedback");
       const feedback = document.getElementById("element-feedback");
       const buttons = Array.from(document.querySelectorAll("[data-step]"));
       const elementChoices = Array.from(document.querySelectorAll("[data-element]"));
+      const gateSeals = Array.from(document.querySelectorAll("[data-gate-element]"));
       let aligned = 0;
       let solved = false;
 
@@ -888,6 +1101,7 @@
             status.classList.add("on");
             message.classList.add("revealed");
             puzzle.hidden = false;
+            gate.hidden = false;
             puzzle.scrollIntoView({ behavior: "smooth", block: "nearest" });
           } else {
             buttons[step].disabled = false;
@@ -903,10 +1117,23 @@
             solved = true;
             choice.classList.add("correct");
             elementChoices.forEach((option) => { option.disabled = true; });
-            feedback.textContent = "Hydrogen identified. Its four absorption lines match. The first elemental seal stirs.";
+            feedback.textContent = "Hydrogen identified. Its distinctive four-line signature matches.";
             feedback.classList.add("success");
             inscription.textContent = "Hydrogen — the first elemental signature is known.";
-            message.textContent = "The gate has recognized your first element.";
+            message.textContent = "The gate recognizes the Hydrogen signature.";
+            gateScene.classList.add("unlocking");
+            window.setTimeout(() => gateScene.classList.add("unlocked"), 500);
+            gateSeals.forEach((seal) => {
+              if (seal.dataset.gateElement === "hydrogen") {
+                seal.classList.add("active");
+                seal.setAttribute("aria-label", "Hydrogen seal, active");
+              } else {
+                seal.setAttribute("aria-label", `${seal.querySelector(".gate-seal-name").textContent} seal, inactive`);
+              }
+            });
+            gateFeedback.textContent = "The Hydrogen block ignites. Stone trembles as the gate parts and reveals a pathway.";
+            gateFeedback.classList.add("success");
+            gate.scrollIntoView({ behavior: "smooth", block: "nearest" });
           } else {
             choice.classList.add("incorrect");
             choice.disabled = true;
