@@ -4,614 +4,322 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10241d">
-  <title>The Polarity Garden</title>
+  <title>The Counterweight Platform</title>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #edf3df;
-      --muted: #abbba9;
-      --jade: #91d6a3;
-      --gold: #e6cb86;
-      --panel: rgba(12, 29, 24, .82);
-      --line: rgba(201, 218, 183, .15);
+      --ink:#edf3df; --muted:#abbba9; --jade:#91d6a3;
+      --gold:#e6cb86; --line:rgba(201,218,183,.15);
     }
-
-    * { box-sizing: border-box; }
-
+    * { box-sizing:border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 50% 16%, rgba(224, 201, 127, .19), transparent 20rem),
-        linear-gradient(180deg, #29483e 0%, #1a3229 62%, #10231d 100%);
-      font: 15px/1.5 Georgia, "Times New Roman", serif;
+      margin:0; min-height:100vh; color:var(--ink);
+      background:radial-gradient(circle at 50% 17%,rgba(224,201,127,.17),transparent 20rem),
+                 linear-gradient(180deg,#29483e 0%,#1a3229 62%,#10231d 100%);
+      font:15px/1.5 Georgia,"Times New Roman",serif;
     }
-
-    button { font: inherit; }
-
-    .scene {
-      min-height: 100vh;
-      overflow: hidden;
-      position: relative;
-    }
-
+    button { font:inherit; }
+    .scene { min-height:100vh; position:relative; overflow:hidden; }
     .scene::before {
-      content: "";
-      position: absolute;
-      inset: 55% -10% -20%;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 5.5%, rgba(145, 174, 129, .09) 5.7%, transparent 6%);
-      transform: perspective(280px) rotateX(42deg);
-      transform-origin: bottom;
-      pointer-events: none;
+      content:""; position:absolute; inset:55% -10% -20%;
+      background:repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(145,174,129,.09) 5.7%,transparent 6%);
+      transform:perspective(280px) rotateX(42deg); transform-origin:bottom;
+      pointer-events:none;
     }
-
     .topbar {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px clamp(20px, 5vw, 72px);
-      border-bottom: 1px solid rgba(226, 232, 210, .12);
-      background: rgba(10, 25, 20, .35);
-      backdrop-filter: blur(8px);
+      position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center;
+      padding:20px clamp(20px,5vw,72px); border-bottom:1px solid rgba(226,232,210,.12);
+      background:rgba(10,25,20,.35); backdrop-filter:blur(8px);
     }
+    .brand,.chapter { font:11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .brand { color:#e8dfc2; } .chapter { color:var(--muted); }
+    main { position:relative; z-index:2; width:min(1120px,calc(100% - 40px)); margin:auto; padding:48px 0 40px; }
+    .eyebrow { margin:0 0 8px; color:var(--gold); font:11px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(38px,5vw,58px); font-weight:400; line-height:1.02; }
+    .intro { max-width:680px; margin:14px 0 28px; color:#c4d0bf; font-size:16px; }
 
-    .brand,
-    .chapter {
-      font: 11px Arial, sans-serif;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+    .platform {
+      position:relative; min-height:540px; overflow:hidden;
+      border:1px solid var(--line); border-radius:8px;
+      background:radial-gradient(ellipse at 50% 70%,rgba(126,177,130,.14),transparent 42%),
+                 linear-gradient(180deg,rgba(20,42,35,.94),rgba(11,27,22,.96));
+      box-shadow:0 28px 90px rgba(0,0,0,.25);
     }
-
-    .brand { color: #e8dfc2; }
-    .chapter { color: var(--muted); }
-
-    main {
-      position: relative;
-      z-index: 2;
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 48px 0 40px;
+    .platform-heading {
+      position:absolute; z-index:8; top:18px; right:22px; left:22px;
+      display:flex; justify-content:space-between; color:var(--muted);
+      font:10px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase;
     }
+    .balance-state { color:var(--gold); }
 
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--gold);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .2em;
-      text-transform: uppercase;
+    .counterweight {
+      position:absolute; z-index:3; top:132px; width:118px; height:150px;
+      border:1px solid rgba(201,218,183,.28); border-radius:8px 8px 14px 14px;
+      background:linear-gradient(135deg,#6a7062,#414a40 58%,#30382f);
+      box-shadow:inset 0 0 20px rgba(12,20,16,.5),0 12px 24px rgba(0,0,0,.32);
+      transition:left .7s ease,right .7s ease,transform .7s ease,border-color .4s,box-shadow .4s;
     }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 5vw, 58px);
-      font-weight: 400;
-      line-height: 1.02;
+    .counterweight.left { left:8%; transform:rotate(-4deg); }
+    .counterweight.center { left:50%; width:92px; height:118px; transform:translateX(-50%) translateY(18px); }
+    .counterweight.right { right:8%; transform:rotate(4deg); }
+    .counterweight::before {
+      content:""; position:absolute; inset:12px; border:1px solid rgba(227,217,174,.12);
+      border-radius:inherit;
     }
-
-    .intro {
-      max-width: 620px;
-      margin: 14px 0 28px;
-      color: #c4d0bf;
-      font-size: 16px;
+    .counterweight .crack {
+      position:absolute; width:2px; height:54%; background:#252a24;
+      top:18%; left:51%; opacity:.9;
+      clip-path:polygon(0 0,100 7%,64% 29%,100% 48%,45% 67%,84% 100%,0 92%,38% 62%,0 43%,34% 22%);
+      transition:opacity .5s,transform .5s;
     }
+    .counterweight.left .crack { transform:rotate(16deg); }
+    .counterweight.right .crack { transform:rotate(-13deg); }
+    .counterweight.repaired { border-color:rgba(169,239,173,.62); box-shadow:0 0 20px rgba(128,218,143,.32),inset 0 0 20px rgba(12,20,16,.35); }
+    .counterweight.repaired .crack { opacity:.18; transform:rotate(0) scaleY(.35); }
+    .counterweight.left.repaired { left:12%; transform:rotate(-1deg); }
+    .counterweight.right.repaired { right:12%; transform:rotate(1deg); }
 
-    .chamber {
-      position: relative;
-      min-height: 510px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background:
-        radial-gradient(ellipse at 50% 84%, rgba(126, 177, 130, .15), transparent 42%),
-        linear-gradient(180deg, rgba(20, 42, 35, .9), rgba(11, 27, 22, .94));
-      box-shadow: 0 28px 90px rgba(0, 0, 0, .25);
+    .platform-base {
+      position:absolute; z-index:2; left:11%; right:11%; bottom:52px; height:86px;
+      border:1px solid rgba(201,218,183,.22); border-radius:50% 50% 8px 8px;
+      background:linear-gradient(150deg,#3d5548,#1c3328);
+      box-shadow:0 18px 30px rgba(0,0,0,.38);
     }
-
-    .chamber-heading {
-      position: absolute;
-      z-index: 5;
-      top: 18px;
-      right: 22px;
-      left: 22px;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+    .support {
+      position:absolute; z-index:3; bottom:118px; width:12px; height:78px;
+      background:linear-gradient(90deg,#5f6859,#30392f);
+      transform-origin:bottom center; transition:transform .7s ease;
     }
+    .support.left { left:20%; transform:rotate(-3deg); }
+    .support.center { left:50%; height:62px; transform:translateX(-50%) rotate(5deg); }
+    .support.right { right:20%; transform:rotate(3deg); }
+    .platform.stable .support { transform:translateX(0) rotate(0); }
+    .platform.stable .support.center { transform:translateX(-50%) rotate(0); }
 
-    .progress { color: var(--gold); }
-
-    .terrace {
-      position: absolute;
-      z-index: 1;
-      bottom: 76px;
-      width: 21%;
-      height: 72px;
-      border: 1px solid rgba(201, 218, 183, .2);
-      background:
-        repeating-linear-gradient(90deg, transparent 0 34px, rgba(201, 218, 183, .08) 35px 37px),
-        linear-gradient(145deg, #365849, #1b3329);
-      box-shadow: 0 16px 28px rgba(0, 0, 0, .32);
+    .spectroscope {
+      position:absolute; z-index:5; left:50%; top:98px; width:150px; height:150px;
+      transform:translateX(-50%);
+      border:1px solid rgba(211,220,171,.45); border-radius:50%;
+      background:radial-gradient(circle,rgba(223,238,177,.12),rgba(45,91,68,.5) 58%,rgba(17,38,31,.92));
+      box-shadow:0 0 24px rgba(163,210,143,.12),inset 0 0 20px rgba(5,20,14,.72);
+      transition:transform .2s ease,border-color .5s,box-shadow .5s;
+      animation:unsteady 1.1s ease-in-out infinite;
     }
-
-    .terrace.left {
-      left: -3%;
-      border-radius: 0 8px 8px 0;
+    .spectroscope::before {
+      content:""; position:absolute; inset:22px; border:1px solid rgba(227,217,174,.28); border-radius:50%;
     }
-
-    .terrace.right {
-      right: -3%;
-      border-radius: 8px 0 0 8px;
+    .spectroscope::after {
+      content:""; position:absolute; width:18px; height:18px; left:50%; top:50%;
+      border:1px solid #e1d48f; border-radius:50%; transform:translate(-50%,-50%);
     }
+    .platform.stable .spectroscope { animation:none; border-color:#afe3a7; box-shadow:0 0 28px rgba(139,226,148,.48); }
+    @keyframes unsteady { 0%,100%{transform:translateX(-50%) rotate(-1deg)} 50%{transform:translateX(-50%) rotate(2deg) translateY(2px)} }
 
-    .gap {
-      position: absolute;
-      z-index: 1;
-      right: 15%;
-      bottom: 76px;
-      left: 15%;
-      height: 72px;
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(4, 12, 10, .92), transparent 68%);
-      border-bottom: 1px solid rgba(111, 132, 103, .14);
+    .spectrum {
+      position:absolute; z-index:6; left:50%; bottom:164px; width:220px; height:18px;
+      transform:translateX(-50%); border-radius:3px;
+      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680);
+      filter:saturate(.55); opacity:.72;
+      clip-path:polygon(0 35%,100% 0,100% 100%,0 67%);
+      animation:spectrumDistort .45s steps(2) infinite;
+      transition:opacity .5s,filter .5s,clip-path .5s;
     }
-
-    .bridge-segments {
-      position: absolute;
-      z-index: 3;
-      right: 17%;
-      bottom: 99px;
-      left: 17%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      height: 18px;
-      pointer-events: none;
+    .spectrum::before,.spectrum::after {
+      content:""; position:absolute; top:-5px; bottom:-5px; width:3px; background:#101513;
+      box-shadow:0 0 4px #101513;
     }
+    .spectrum::before { left:28%; } .spectrum::after { left:69%; }
+    .platform.stable .spectrum { filter:none; opacity:1; clip-path:polygon(0 0,100% 0,100% 100%,0 100%); animation:none; }
+    @keyframes spectrumDistort { 50%{clip-path:polygon(0 5%,100% 46%,100% 55%,0 95%); transform:translateX(-50%) scaleY(.7)} }
 
-    .bridge-segment {
-      border: 1px solid rgba(149, 181, 146, .14);
-      border-radius: 3px;
-      background: rgba(31, 57, 45, .72);
-      opacity: .48;
-      transform: scaleX(.12);
-      transition: transform .65s ease, opacity .65s ease, background .65s ease, box-shadow .65s ease;
+    .jade-row {
+      position:absolute; z-index:7; left:50%; bottom:28px; width:min(620px,80%);
+      transform:translateX(-50%); display:grid; grid-template-columns:repeat(6,1fr); gap:8px;
     }
-
-    .bridge-segment.active {
-      border-color: rgba(175, 237, 174, .72);
-      background: linear-gradient(180deg, #8fbda0, #3d7254);
-      box-shadow: 0 0 12px rgba(132, 232, 153, .72);
-      opacity: 1;
-      transform: scaleX(1);
+    .jade-block {
+      position:relative; height:74px; border:1px solid rgba(195,218,176,.38); border-radius:12px 12px 20px 20px;
+      color:#eef3d7; background:linear-gradient(145deg,#47795e,#275542 62%,#1b3c31);
+      box-shadow:inset 0 0 16px rgba(8,30,22,.62),0 8px 14px rgba(0,0,0,.28);
+      cursor:pointer; transition:border-color .25s,box-shadow .25s,filter .25s,transform .25s;
     }
-
-    .garden-gate {
-      position: absolute;
-      z-index: 4;
-      top: 83px;
-      right: 4.5%;
-      width: 58px;
-      height: 72px;
-      border: 2px solid #7f896d;
-      border-bottom: 0;
-      border-radius: 31px 31px 0 0;
-      background: rgba(8, 19, 15, .78);
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, .8);
+    .jade-block:hover { transform:translateY(-4px); border-color:#eadb9e; }
+    .jade-block.selected { border-color:#f1df9f; box-shadow:0 0 18px rgba(232,207,127,.5); }
+    .jade-block.connected { border-color:#a9efad; box-shadow:0 0 20px rgba(127,239,150,.68); cursor:default; }
+    .jade-block.failed { border-color:#df8069; animation:shake .32s ease-in-out 1; }
+    .jade-block .polarity {
+      position:absolute; top:-8px; right:-5px; display:grid; width:24px; height:24px; place-items:center;
+      border:1px solid rgba(234,219,158,.45); border-radius:50%; background:#16372d;
+      color:#f1df9f; font:15px Arial,sans-serif;
     }
+    .jade-block .element { display:block; margin-top:29px; font-size:12px; }
+    @keyframes shake { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
 
-    .garden-gate::before,
-    .garden-gate::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      width: 4px;
-      height: 72px;
-      background: #8e9676;
-      transition: transform .8s ease;
+    .connection-layer { position:absolute; z-index:6; inset:0; width:100%; height:100%; pointer-events:none; }
+    .connection {
+      fill:none; stroke:rgba(157,235,169,.9); stroke-width:3; stroke-linecap:round;
+      filter:drop-shadow(0 0 6px rgba(127,239,150,.9)); stroke-dasharray:600; stroke-dashoffset:600;
+      animation:draw .7s ease-out forwards;
     }
-
-    .garden-gate::before { left: -4px; }
-    .garden-gate::after { right: -4px; }
-
-    .chamber.complete .garden-gate {
-      border-color: #b5e3a6;
-      box-shadow: 0 0 22px rgba(139, 220, 150, .5), inset 0 0 18px rgba(91, 154, 103, .3);
-    }
+    .connection.failed { stroke:rgba(222,128,105,.85); filter:drop-shadow(0 0 5px rgba(222,128,105,.7)); }
+    @keyframes draw { to{stroke-dashoffset:0} }
 
     .inscription {
-      position: absolute;
-      z-index: 5;
-      bottom: 18px;
-      left: 50%;
-      width: min(520px, calc(100% - 40px));
-      min-height: 46px;
-      margin: 0;
-      transform: translateX(-50%);
-      color: #d9d3a9;
-      text-align: center;
-      font-size: 13px;
-      font-style: italic;
+      position:absolute; z-index:9; left:50%; bottom:112px; width:min(560px,calc(100% - 40px));
+      min-height:44px; margin:0; transform:translateX(-50%); text-align:center;
+      color:#d9d3a9; font-size:13px; font-style:italic;
     }
-
-    .bridge-layer {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .bridge-line {
-      fill: none;
-      stroke: rgba(157, 235, 169, .9);
-      stroke-width: 4;
-      stroke-linecap: round;
-      filter: drop-shadow(0 0 7px rgba(127, 239, 150, .9));
-      stroke-dasharray: 800;
-      stroke-dashoffset: 800;
-      animation: drawBridge .75s ease-out forwards;
-    }
-
-    .failed-line {
-      stroke: rgba(222, 128, 105, .85);
-      filter: drop-shadow(0 0 5px rgba(222, 128, 105, .7));
-    }
-
-    @keyframes drawBridge { to { stroke-dashoffset: 0; } }
-
-    .block {
-      position: absolute;
-      z-index: 4;
-      width: 104px;
-      height: 104px;
-      margin: 0;
-      padding: 8px;
-      border: 1px solid rgba(195, 218, 176, .44);
-      border-radius: 38% 38% 24% 24%;
-      color: #eef3d7;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(178, 222, 176, .22), transparent 38%),
-        linear-gradient(145deg, #47795e, #275542 62%, #1b3c31);
-      box-shadow:
-        inset 0 0 18px rgba(8, 30, 22, .72),
-        0 12px 24px rgba(0, 0, 0, .34),
-        0 0 12px rgba(130, 189, 142, .09);
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      animation: float 4.8s ease-in-out infinite;
-      transition: border-color .25s, box-shadow .25s, filter .25s, transform .25s;
-    }
-
-    .block:nth-of-type(odd) { animation-delay: -1.7s; }
-    .block:hover {
-      border-color: #eadb9e;
-      transform: translate(-50%, calc(-50% - 5px));
-    }
-
-    .block.selected {
-      border-color: #f1df9f;
-      box-shadow: inset 0 0 18px rgba(8, 30, 22, .72), 0 0 23px rgba(232, 207, 127, .58);
-    }
-
-    .block.connected {
-      border-color: #a9efad;
-      filter: brightness(1.16);
-      box-shadow: inset 0 0 18px rgba(8, 30, 22, .72), 0 0 25px rgba(127, 239, 150, .78);
-      cursor: default;
-    }
-
-    .block.failed {
-      animation: shake .32s ease-in-out 1;
-      border-color: #df8069;
-      box-shadow: 0 0 18px rgba(224, 128, 105, .45);
-    }
-
-    @keyframes float {
-      0%, 100% { margin-top: 0; }
-      50% { margin-top: -8px; }
-    }
-
-    @keyframes shake {
-      25% { margin-left: -5px; }
-      75% { margin-left: 5px; }
-    }
-
-    .element-name {
-      display: block;
-      margin-top: 18px;
-      font-size: 13px;
-      line-height: 1.1;
-    }
-
-    .element-mark {
-      display: block;
-      margin-top: 5px;
-      color: var(--gold);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-
-    .polarity {
-      display: grid;
-      position: absolute;
-      top: 7px;
-      right: 9px;
-      width: 27px;
-      height: 27px;
-      place-items: center;
-      border: 1px solid rgba(234, 219, 158, .45);
-      border-radius: 50%;
-      color: #f1df9f;
-      background: rgba(12, 32, 25, .72);
-      font: 16px Arial, sans-serif;
-    }
-
-    .chamber.complete {
-      box-shadow: 0 28px 90px rgba(0, 0, 0, .25), inset 0 0 70px rgba(130, 220, 144, .1);
-    }
-
     .completion {
-      position: absolute;
-      z-index: 8;
-      top: 62px;
-      left: 50%;
-      width: min(420px, calc(100% - 40px));
-      padding: 18px 22px;
-      border: 1px solid rgba(182, 238, 178, .48);
-      border-radius: 5px;
-      background: rgba(14, 43, 32, .94);
-      text-align: center;
-      opacity: 0;
-      transform: translate(-50%, -8px);
-      pointer-events: none;
-      transition: opacity .5s, transform .5s;
+      position:absolute; z-index:10; top:54px; left:50%; width:min(420px,calc(100% - 40px));
+      padding:16px 20px; border:1px solid rgba(182,238,178,.48); border-radius:5px;
+      background:rgba(14,43,32,.96); text-align:center; opacity:0; pointer-events:none;
+      transform:translate(-50%,-8px); transition:.5s;
     }
-
-    .chamber.complete .completion {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .platform.stable .completion { opacity:1; pointer-events:auto; transform:translate(-50%,0); }
+    .completion strong { display:block; color:#d3f1bb; font-size:19px; font-weight:400; }
+    .completion span { display:block; color:var(--muted); font-size:12px; }
+    .completion button {
+      margin-top:10px; padding:7px 11px; border:1px solid rgba(178,238,174,.55); border-radius:3px;
+      color:#dff2c9; background:rgba(116,181,119,.12); cursor:pointer;
+      font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase;
     }
-
-    .completion strong {
-      display: block;
-      margin-bottom: 3px;
-      color: #d3f1bb;
-      font-size: 20px;
-      font-weight: 400;
-    }
-
-    .completion span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .cross-gate {
-      margin-top: 12px;
-      padding: 8px 12px;
-      border: 1px solid rgba(178, 238, 174, .55);
-      border-radius: 3px;
-      color: #dff2c9;
-      background: rgba(116, 181, 119, .12);
-      cursor: pointer;
-      font: 9px Arial, sans-serif;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .chamber.crossed .completion {
-      border-color: rgba(230, 203, 134, .58);
-    }
-
-    .chamber.crossed .completion strong { color: #efd9a0; }
-
-    .actions {
-      position: absolute;
-      z-index: 6;
-      right: 22px;
-      bottom: 18px;
-    }
-
     .reset {
-      padding: 8px 12px;
-      border: 1px solid rgba(201, 218, 183, .25);
-      border-radius: 3px;
-      color: #c6d0bd;
-      background: rgba(255, 255, 255, .03);
-      cursor: pointer;
-      font: 9px Arial, sans-serif;
-      letter-spacing: .1em;
-      text-transform: uppercase;
+      position:absolute; z-index:9; right:22px; top:48px; padding:7px 10px;
+      border:1px solid rgba(201,218,183,.25); border-radius:3px; color:#c6d0bd;
+      background:rgba(255,255,255,.03); cursor:pointer; font:9px Arial,sans-serif; letter-spacing:.1em;
     }
 
-    .reset:hover { border-color: var(--gold); color: var(--gold); }
-
-    @media (max-width: 720px) {
-      .topbar { padding: 16px 20px; }
-      .chapter { max-width: 150px; text-align: right; line-height: 1.5; }
-      main { width: min(100% - 24px, 1120px); padding-top: 32px; }
-      .chamber { min-height: 610px; }
-      .block { width: 88px; height: 88px; }
-      .element-name { margin-top: 13px; font-size: 12px; }
-      .polarity { top: 5px; right: 6px; width: 23px; height: 23px; }
-      .inscription { bottom: 58px; }
-      .actions { right: 50%; bottom: 17px; transform: translateX(50%); }
-      .completion { top: 52px; }
+    @media(max-width:720px){
+      main{width:calc(100% - 24px); padding-top:32px;} .chapter{max-width:150px;text-align:right;}
+      .platform{min-height:610px;} .counterweight{width:86px;height:125px;top:148px;}
+      .counterweight.center{width:72px;height:96px;} .jade-row{width:94%;grid-template-columns:repeat(3,1fr);bottom:18px;}
+      .jade-block{height:68px;} .inscription{bottom:178px;} .spectrum{bottom:226px;width:180px;}
+      .reset{top:42px;right:12px;} .platform-base{bottom:78px;} .support{bottom:144px;}
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <div class="scene">
     <header class="topbar">
       <div class="brand">The Imperial Garden</div>
-      <div class="chapter">Polarity chamber · Chapter II</div>
+      <div class="chapter">Mechanical platform · Chapter III</div>
     </header>
-
     <main>
-      <p class="eyebrow">The garden of balance</p>
-      <h1>Cross the broken terrace.</h1>
-      <p class="intro">The terrace ends at an empty gap. Floating jade blocks mark the missing spans, and each pair must carry opposite charges: <em>“Opposites must meet; only then may the bridge endure.”</em></p>
+      <p class="eyebrow">The cracked observatory</p>
+      <h1>Balance the ancient platform.</h1>
+      <p class="intro">Cracked counterweights shake the spectroscope assembly. The inscription remains clear: <em>“Opposing jade currents must bind the supports before the spectrum will hold.”</em></p>
 
-      <section class="chamber" id="chamber" aria-label="Polarity garden chamber">
-        <div class="chamber-heading">
-          <span>Three energy bridges required</span>
-          <span class="progress" id="progress" aria-live="polite">0 / 3 stable</span>
+      <section class="platform" id="platform" aria-label="Ancient mechanical counterweight platform">
+        <div class="platform-heading">
+          <span>Support stability</span><span class="balance-state" id="balance-state" aria-live="polite">0 / 3 links</span>
         </div>
+        <button class="reset" id="reset" type="button">Reset</button>
 
-        <div class="terrace left" aria-hidden="true"></div>
-        <div class="gap" aria-hidden="true"></div>
-        <div class="terrace right" aria-hidden="true"></div>
-        <div class="garden-gate" aria-label="Gate to the next garden section"></div>
-        <div class="bridge-segments" aria-hidden="true">
-          <span class="bridge-segment"></span>
-          <span class="bridge-segment"></span>
-          <span class="bridge-segment"></span>
+        <div class="counterweight left" data-counter="left"><i class="crack"></i></div>
+        <div class="counterweight center" data-counter="center"><i class="crack"></i></div>
+        <div class="counterweight right" data-counter="right"><i class="crack"></i></div>
+        <div class="support left"></div><div class="support center"></div><div class="support right"></div>
+        <div class="platform-base"></div>
+        <div class="spectroscope" aria-label="Irregular spectroscope assembly"></div>
+        <div class="spectrum" aria-label="Distorted spectral pattern"></div>
+        <svg class="connection-layer" id="connection-layer" aria-hidden="true"></svg>
+
+        <p class="inscription" id="inscription" aria-live="polite">Three inactive jade pairs wait around the platform. Restore opposite-polarity links to balance the supports.</p>
+
+        <div class="jade-row">
+          <button class="jade-block" type="button" data-id="sun" data-polarity="positive" data-counter="left" aria-label="Sun jade block, positive polarity"><span class="polarity">+</span><span class="element">Sun</span></button>
+          <button class="jade-block" type="button" data-id="moon" data-polarity="negative" data-counter="left" aria-label="Moon jade block, negative polarity"><span class="polarity">−</span><span class="element">Moon</span></button>
+          <button class="jade-block" type="button" data-id="root" data-polarity="positive" data-counter="center" aria-label="Root jade block, positive polarity"><span class="polarity">+</span><span class="element">Root</span></button>
+          <button class="jade-block" type="button" data-id="mist" data-polarity="negative" data-counter="center" aria-label="Mist jade block, negative polarity"><span class="polarity">−</span><span class="element">Mist</span></button>
+          <button class="jade-block" type="button" data-id="stone" data-polarity="positive" data-counter="right" aria-label="Stone jade block, positive polarity"><span class="polarity">+</span><span class="element">Stone</span></button>
+          <button class="jade-block" type="button" data-id="cloud" data-polarity="negative" data-counter="right" aria-label="Cloud jade block, negative polarity"><span class="polarity">−</span><span class="element">Cloud</span></button>
         </div>
-        <svg class="bridge-layer" id="bridge-layer" aria-hidden="true"></svg>
-
-        <button class="block" type="button" data-id="fire" data-polarity="positive" style="left:18%;top:27%" aria-label="Fire jade block, positive polarity">
-          <span class="polarity">+</span><span class="element-name">Fire</span><span class="element-mark">Flame</span>
-        </button>
-        <button class="block" type="button" data-id="water" data-polarity="negative" style="left:50%;top:24%" aria-label="Water jade block, negative polarity">
-          <span class="polarity">−</span><span class="element-name">Water</span><span class="element-mark">Tide</span>
-        </button>
-        <button class="block" type="button" data-id="earth" data-polarity="positive" style="left:82%;top:27%" aria-label="Earth jade block, positive polarity">
-          <span class="polarity">+</span><span class="element-name">Earth</span><span class="element-mark">Stone</span>
-        </button>
-        <button class="block" type="button" data-id="wind" data-polarity="negative" style="left:31%;top:62%" aria-label="Wind jade block, negative polarity">
-          <span class="polarity">−</span><span class="element-name">Wind</span><span class="element-mark">Breeze</span>
-        </button>
-        <button class="block" type="button" data-id="wood" data-polarity="positive" style="left:68%;top:62%" aria-label="Wood jade block, positive polarity">
-          <span class="polarity">+</span><span class="element-name">Wood</span><span class="element-mark">Root</span>
-        </button>
-        <button class="block" type="button" data-id="metal" data-polarity="negative" style="left:50%;top:44%" aria-label="Metal jade block, negative polarity">
-          <span class="polarity">−</span><span class="element-name">Metal</span><span class="element-mark">Aurum</span>
-        </button>
 
         <div class="completion" role="status">
-          <strong>Terrace bridge restored</strong>
-          <span>The complete path is stable. The next garden section is open.</span>
-          <button class="cross-gate" id="cross-gate" type="button">Cross to the next section</button>
+          <strong>Temporary spectral stability</strong>
+          <span>All supports are aligned. Dispersion is accurate—for now.</span>
+          <button id="continue" type="button">Advance through the garden</button>
         </div>
-
-        <p class="inscription" id="inscription" aria-live="polite">Choose a jade block, then touch a block of the opposite polarity.</p>
-
-        <div class="actions"><button class="reset" id="reset" type="button">Reset chamber</button></div>
       </section>
     </main>
   </div>
 
   <script>
     (() => {
-      const chamber = document.getElementById("chamber");
-      const bridgeLayer = document.getElementById("bridge-layer");
+      const platform = document.getElementById("platform");
+      const layer = document.getElementById("connection-layer");
+      const state = document.getElementById("balance-state");
       const inscription = document.getElementById("inscription");
-      const progress = document.getElementById("progress");
-      const blocks = Array.from(document.querySelectorAll(".block"));
-      const resetButton = document.getElementById("reset");
-      const crossButton = document.getElementById("cross-gate");
-      const bridgeSegments = Array.from(document.querySelectorAll(".bridge-segment"));
+      const blocks = Array.from(document.querySelectorAll(".jade-block"));
+      const reset = document.getElementById("reset");
+      const continueButton = document.getElementById("continue");
       let selected = null;
-      let stableCount = 0;
+      let repaired = new Set();
 
-      function center(block) {
-        const chamberRect = chamber.getBoundingClientRect();
-        const blockRect = block.getBoundingClientRect();
-        return {
-          x: blockRect.left - chamberRect.left + blockRect.width / 2,
-          y: blockRect.top - chamberRect.top + blockRect.height / 2
-        };
+      function center(element) {
+        const a = platform.getBoundingClientRect();
+        const b = element.getBoundingClientRect();
+        return {x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2};
+      }
+      function draw(first,second,failed=false) {
+        const from=center(first), to=center(second);
+        const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+        path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-45}, ${to.x} ${from.y-45}, ${to.x} ${to.y}`);
+        path.setAttribute("class",failed?"connection failed":"connection");
+        layer.appendChild(path);
+      }
+      function clearSelected() {
+        if(selected) selected.classList.remove("selected");
+        selected=null;
       }
 
-      function drawLine(first, second, failed = false) {
-        const from = center(first);
-        const to = center(second);
-        const midY = (from.y + to.y) / 2;
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${from.x} ${from.y} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${to.y}`);
-        path.setAttribute("class", failed ? "bridge-line failed-line" : "bridge-line");
-        bridgeLayer.appendChild(path);
-      }
-
-      function clearSelection() {
-        if (selected) selected.classList.remove("selected");
-        selected = null;
-      }
-
-      blocks.forEach((block) => {
-        block.addEventListener("click", () => {
-          if (block.classList.contains("connected") || chamber.classList.contains("complete")) return;
-
-          if (!selected) {
-            selected = block;
-            block.classList.add("selected");
-            inscription.textContent = `${block.querySelector(".element-name").textContent} is marked ${block.dataset.polarity}. Choose the opposite polarity.`;
+      blocks.forEach((block)=>{
+        block.addEventListener("click",()=>{
+          if(block.classList.contains("connected")||platform.classList.contains("stable")) return;
+          if(!selected){
+            selected=block; block.classList.add("selected");
+            inscription.textContent=`${block.querySelector(".element").textContent} carries ${block.dataset.polarity} polarity. Choose its opposite at the same support.`;
             return;
           }
-
-          if (selected === block) {
-            clearSelection();
-            inscription.textContent = "The connection was cancelled. Choose any unlinked jade block.";
+          if(selected===block){clearSelected();inscription.textContent="The jade current was cancelled. Choose another block.";return;}
+          const valid=selected.dataset.polarity!==block.dataset.polarity &&
+                      selected.dataset.counter===block.dataset.counter;
+          if(!valid){
+            draw(selected,block,true);
+            selected.classList.add("failed"); block.classList.add("failed");
+            const first=selected;
+            setTimeout(()=>{first.classList.remove("failed");block.classList.remove("failed");},420);
+            clearSelected();
+            inscription.textContent="The current is unstable. Connections require opposite polarities on the same cracked support.";
             return;
           }
-
-          if (selected.dataset.polarity === block.dataset.polarity) {
-            drawLine(selected, block, true);
-            selected.classList.add("failed");
-            block.classList.add("failed");
-            const failedFirst = selected;
-            window.setTimeout(() => {
-              failedFirst.classList.remove("failed");
-              block.classList.remove("failed");
-            }, 420);
-            clearSelection();
-            inscription.textContent = "The same polarity rejects the current. Opposites are required.";
-            return;
-          }
-
-          drawLine(selected, block);
-          selected.classList.add("connected");
+          draw(selected,block);
+          const counter=selected.dataset.counter;
+          selected.classList.remove("selected"); selected.classList.add("connected");
           block.classList.add("connected");
-          selected.classList.remove("selected");
-          selected = null;
-          stableCount += 1;
-          progress.textContent = `${stableCount} / 3 stable`;
-          bridgeSegments[stableCount - 1].classList.add("active");
-          inscription.textContent = `Stable connection established. ${stableCount === 3 ? "The entire terrace bridge is operational." : `${3 - stableCount} bridge${3 - stableCount === 1 ? "" : "s"} remain.`}`;
-
-          if (stableCount === 3) chamber.classList.add("complete");
+          repaired.add(counter);
+          const weight=document.querySelector(`.counterweight.${counter}`);
+          weight.classList.add("repaired");
+          clearSelected();
+          state.textContent=`${repaired.size} / 3 links`;
+          inscription.textContent=repaired.size===3
+            ? "The platform holds. The spectroscope's distorted pattern resolves into a stable spectrum."
+            : "A cracked support is repaired. Continue until all three counterweights are balanced.";
+          if(repaired.size===3) platform.classList.add("stable");
         });
       });
 
-      resetButton.addEventListener("click", () => {
-        clearSelection();
-        stableCount = 0;
-        progress.textContent = "0 / 3 stable";
-        chamber.classList.remove("complete", "crossed");
-        bridgeLayer.replaceChildren();
-        bridgeSegments.forEach((segment) => segment.classList.remove("active"));
-        blocks.forEach((block) => block.classList.remove("connected", "selected", "failed"));
-        inscription.textContent = "The jade bridges dim. Choose a block to begin again.";
+      reset.addEventListener("click",()=>{
+        clearSelected(); repaired=new Set();
+        platform.classList.remove("stable");
+        layer.replaceChildren(); state.textContent="0 / 3 links";
+        inscription.textContent="The platform trembles again. Restore three opposite-polarity pairs.";
+        blocks.forEach((block)=>block.classList.remove("selected","connected","failed"));
+        document.querySelectorAll(".counterweight").forEach((weight)=>weight.classList.remove("repaired"));
       });
 
-      crossButton.addEventListener("click", () => {
-        chamber.classList.add("crossed");
-        inscription.textContent = "You cross the restored bridge. The next garden section is unlocked.";
+      continueButton.addEventListener("click",()=>{
+        inscription.textContent="The counterweights hold long enough to advance. The next imperial garden section is unlocked.";
       });
     })();
   </script>
