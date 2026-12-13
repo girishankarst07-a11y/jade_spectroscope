@@ -286,6 +286,15 @@
     .spectrum span:nth-child(7) { background: #eb6680; }
     .instrument.active .spectrum { opacity: 1; box-shadow: 0 0 16px 5px rgba(138, 187, 255, .22); }
 
+    .spectrum .absorption-line {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #101413;
+      box-shadow: 0 0 3px 1px rgba(12, 17, 15, .9);
+    }
+
     .inscription {
       max-width: 390px;
       min-height: 24px;
@@ -386,6 +395,174 @@
 
     .message.revealed { color: var(--gold); }
 
+    .puzzle {
+      margin-top: 20px;
+      padding: clamp(22px, 4vw, 36px);
+      animation: emerge .6s ease-out both;
+    }
+
+    @keyframes emerge {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .puzzle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .puzzle h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 400;
+    }
+
+    .puzzle-header p:not(.eyebrow) {
+      max-width: 560px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .puzzle-mark {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border: 1px solid rgba(218, 209, 157, .28);
+      border-radius: 3px;
+      color: var(--gold);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .unknown-sample {
+      padding: 17px;
+      border: 1px solid rgba(201, 218, 183, .12);
+      border-radius: 5px;
+      background: rgba(0, 0, 0, .13);
+    }
+
+    .sample-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #d7ddcb;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .sample-label span:last-child {
+      color: #98a699;
+      font-size: 9px;
+      letter-spacing: .06em;
+      text-align: right;
+    }
+
+    .spectral-bar {
+      position: relative;
+      height: 15px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #a775ff 0%, #668dff 16%, #63d8df 34%, #84e98e 53%, #f0df6e 68%, #f69b52 83%, #eb6680 100%);
+      box-shadow: 0 0 13px rgba(119, 178, 232, .25);
+    }
+
+    .spectral-bar::after {
+      content: "";
+      position: absolute;
+      inset: -3px 0;
+      border: 1px solid rgba(223, 229, 208, .15);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .spectral-bar .absorption-line {
+      position: absolute;
+      z-index: 1;
+      top: -3px;
+      bottom: -3px;
+      width: 3px;
+      background: #111513;
+      box-shadow: 0 0 3px 1px rgba(8, 12, 10, .94);
+    }
+
+    .wavelength-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: #8f9b90;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .choices-heading {
+      margin: 22px 0 10px;
+      color: #d7ddcb;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .element-choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .element-choice {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid rgba(201, 218, 183, .15);
+      border-radius: 5px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .025);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .element-choice:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(231, 201, 130, .55);
+      background: rgba(231, 201, 130, .06);
+    }
+
+    .element-choice:disabled { cursor: default; opacity: .56; }
+    .element-choice.correct {
+      border-color: rgba(141, 202, 155, .7);
+      background: rgba(81, 137, 95, .15);
+    }
+
+    .element-choice.incorrect { border-color: rgba(225, 133, 111, .55); }
+
+    .element-name {
+      display: block;
+      margin-bottom: 11px;
+      font-size: 15px;
+    }
+
+    .element-symbol {
+      margin-left: 5px;
+      color: var(--gold);
+      font: 10px Arial, sans-serif;
+    }
+
+    .element-choice .spectral-bar { height: 10px; }
+
+    .element-feedback {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: #bbc7b6;
+      font-size: 12px;
+    }
+
+    .element-feedback.success { color: var(--jade); }
+    .element-feedback.error { color: #e6a18b; }
+
     .footer-note {
       padding: 0 20px 24px;
       color: rgba(190, 202, 184, .55);
@@ -412,6 +589,10 @@
       .beam.prismbeam { left: 33%; }
       .beam.slitbeam { right: 33%; }
       .controls { min-height: 335px; }
+      .puzzle-header { flex-direction: column; }
+      .element-choices { grid-template-columns: 1fr; }
+      .element-choice { display: grid; grid-template-columns: minmax(80px, .7fr) 1fr; align-items: center; gap: 12px; }
+      .element-name { margin: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -452,6 +633,10 @@
               <div class="beam slitbeam" aria-hidden="true"></div>
               <div class="spectrum" aria-label="Violet, blue, cyan, green, yellow, orange, and red light">
                 <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <i class="absorption-line" style="left: 16%" aria-hidden="true"></i>
+                <i class="absorption-line" style="left: 32%" aria-hidden="true"></i>
+                <i class="absorption-line" style="left: 54%" aria-hidden="true"></i>
+                <i class="absorption-line" style="left: 90%" aria-hidden="true"></i>
               </div>
             </div>
           </div>
@@ -485,6 +670,53 @@
           <p class="message" id="message" aria-live="polite">The mechanism waits for sunlight.</p>
         </aside>
       </section>
+
+      <section class="panel puzzle" id="puzzle" aria-labelledby="puzzle-title" hidden>
+        <div class="puzzle-header">
+          <div>
+            <p class="eyebrow">Elemental mechanism · Trial 01</p>
+            <h2 id="puzzle-title">Read the missing light</h2>
+            <p>Bright bands show the light that reached the tablet. The dark notches are absorption lines: wavelengths taken up by an element. Compare their positions to find the matching signature.</p>
+          </div>
+          <span class="puzzle-mark">Unknown element</span>
+        </div>
+
+        <div class="unknown-sample">
+          <div class="sample-label"><span>Tablet reading</span><span>Dark notches mark absorbed wavelengths</span></div>
+          <div class="spectral-bar" role="img" aria-label="Unknown spectrum with absorption lines in violet, blue, green, and red">
+            <i class="absorption-line" style="left: 16%" aria-hidden="true"></i>
+            <i class="absorption-line" style="left: 32%" aria-hidden="true"></i>
+            <i class="absorption-line" style="left: 54%" aria-hidden="true"></i>
+            <i class="absorption-line" style="left: 90%" aria-hidden="true"></i>
+          </div>
+          <div class="wavelength-labels"><span>Violet · shorter wavelength</span><span>Red · longer wavelength</span></div>
+        </div>
+
+        <p class="choices-heading">Which known element leaves this pattern?</p>
+        <div class="element-choices">
+          <button class="element-choice" type="button" data-element="sodium" aria-label="Compare Sodium spectrum">
+            <span class="element-name">Sodium <span class="element-symbol">Na</span></span>
+            <span class="spectral-bar" aria-hidden="true">
+              <i class="absorption-line" style="left: 69%"></i><i class="absorption-line" style="left: 72%"></i>
+            </span>
+          </button>
+          <button class="element-choice" type="button" data-element="hydrogen" aria-label="Compare Hydrogen spectrum">
+            <span class="element-name">Hydrogen <span class="element-symbol">H</span></span>
+            <span class="spectral-bar" aria-hidden="true">
+              <i class="absorption-line" style="left: 16%"></i><i class="absorption-line" style="left: 32%"></i>
+              <i class="absorption-line" style="left: 54%"></i><i class="absorption-line" style="left: 90%"></i>
+            </span>
+          </button>
+          <button class="element-choice" type="button" data-element="helium" aria-label="Compare Helium spectrum">
+            <span class="element-name">Helium <span class="element-symbol">He</span></span>
+            <span class="spectral-bar" aria-hidden="true">
+              <i class="absorption-line" style="left: 9%"></i><i class="absorption-line" style="left: 46%"></i>
+              <i class="absorption-line" style="left: 72%"></i><i class="absorption-line" style="left: 92%"></i>
+            </span>
+          </button>
+        </div>
+        <p class="element-feedback" id="element-feedback" aria-live="polite">Study the dark lines, then choose a signature.</p>
+      </section>
     </main>
     <div class="footer-note">Listen closely · The garden is beginning to wake</div>
   </div>
@@ -495,8 +727,12 @@
       const status = document.getElementById("status");
       const inscription = document.getElementById("inscription");
       const message = document.getElementById("message");
+      const puzzle = document.getElementById("puzzle");
+      const feedback = document.getElementById("element-feedback");
       const buttons = Array.from(document.querySelectorAll("[data-step]"));
+      const elementChoices = Array.from(document.querySelectorAll("[data-element]"));
       let aligned = 0;
+      let solved = false;
 
       const discoveries = [
         "A thread of sunlight finds its way inside.",
@@ -523,8 +759,31 @@
             status.textContent = "Awakened";
             status.classList.add("on");
             message.classList.add("revealed");
+            puzzle.hidden = false;
+            puzzle.scrollIntoView({ behavior: "smooth", block: "nearest" });
           } else {
             buttons[step].disabled = false;
+          }
+        });
+      });
+
+      elementChoices.forEach((choice) => {
+        choice.addEventListener("click", () => {
+          if (solved) return;
+
+          if (choice.dataset.element === "hydrogen") {
+            solved = true;
+            choice.classList.add("correct");
+            elementChoices.forEach((option) => { option.disabled = true; });
+            feedback.textContent = "Hydrogen identified. Its four absorption lines match. The first elemental seal stirs.";
+            feedback.classList.add("success");
+            inscription.textContent = "Hydrogen — the first elemental signature is known.";
+            message.textContent = "The gate has recognized your first element.";
+          } else {
+            choice.classList.add("incorrect");
+            choice.disabled = true;
+            feedback.textContent = "That pattern does not match. Compare the positions of all four dark lines.";
+            feedback.classList.add("error");
           }
         });
       });
