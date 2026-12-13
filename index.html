@@ -4,213 +4,219 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10241d">
-  <title>The Invisible Inscription Chamber</title>
+  <title>The Twin Prism Assembly</title>
   <style>
     :root {
-      color-scheme: dark;
-      --ink:#edf3df; --muted:#abbba9; --gold:#e6cb86;
+      color-scheme:dark; --ink:#edf3df; --muted:#abbba9; --gold:#e6cb86;
       --jade:#91d6a3; --line:rgba(201,218,183,.15);
     }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      background:radial-gradient(circle at 50% 16%,rgba(226,201,128,.16),transparent 22rem),
-        linear-gradient(180deg,#2f4540 0%,#1c322b 58%,#101f1b 100%);
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;color:var(--ink);
+      background:radial-gradient(circle at 50% 16%,rgba(201,210,139,.18),transparent 22rem),
+        linear-gradient(180deg,#2d4541 0%,#1b332c 58%,#0f211b 100%);
       font:15px/1.5 Georgia,"Times New Roman",serif;
     }
-    button { font:inherit; }
-    .scene { min-height:100vh; position:relative; overflow:hidden; }
-    .scene::before {
-      content:""; position:absolute; inset:52% -10% -20%;
+    button{font:inherit}
+    .scene{min-height:100vh;position:relative;overflow:hidden}
+    .scene::before{
+      content:"";position:absolute;inset:52% -10% -20%;
       background:repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(145,174,129,.08) 5.7%,transparent 6%);
-      transform:perspective(280px) rotateX(42deg); transform-origin:bottom;
+      transform:perspective(280px) rotateX(42deg);transform-origin:bottom;
     }
-    .topbar {
-      position:relative; z-index:20; display:flex; justify-content:space-between; align-items:center;
-      padding:20px clamp(20px,5vw,72px); border-bottom:1px solid rgba(226,232,210,.12);
-      background:rgba(10,25,20,.38); backdrop-filter:blur(8px);
+    .topbar{
+      position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+      padding:20px clamp(20px,5vw,72px);border-bottom:1px solid rgba(226,232,210,.12);
+      background:rgba(10,25,20,.38);backdrop-filter:blur(8px);
     }
-    .brand,.chapter { font:11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
-    .brand { color:#e8dfc2; } .chapter { color:var(--muted); }
-    main { position:relative; z-index:2; width:min(1120px,calc(100% - 40px)); margin:auto; padding:42px 0 40px; }
-    .eyebrow { margin:0 0 8px; color:var(--gold); font:11px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(38px,5vw,58px); font-weight:400; line-height:1.02; }
-    .intro { max-width:700px; margin:14px 0 24px; color:#c4d0bf; font-size:16px; }
+    .brand,.chapter{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+    .brand{color:#e8dfc2}.chapter{color:var(--muted)}
+    main{position:relative;z-index:2;width:min(1120px,calc(100% - 40px));margin:auto;padding:42px 0 40px}
+    .eyebrow{margin:0 0 8px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.02}
+    .intro{max-width:700px;margin:14px 0 24px;color:#c4d0bf;font-size:16px}
 
-    .chamber {
-      position:relative; min-height:620px; overflow:hidden;
-      border:1px solid var(--line); border-radius:8px;
+    .assembly{
+      position:relative;min-height:610px;overflow:hidden;
+      border:1px solid var(--line);border-radius:8px;
       background:
-        radial-gradient(ellipse at 50% 54%,rgba(154,210,157,.12),transparent 38%),
+        radial-gradient(ellipse at 50% 55%,rgba(154,210,157,.12),transparent 38%),
         linear-gradient(180deg,rgba(27,45,39,.96),rgba(10,24,20,.97));
       box-shadow:0 28px 90px rgba(0,0,0,.25);
     }
-    .chamber-heading {
-      position:absolute; z-index:20; top:16px; right:22px; left:22px;
-      display:flex; justify-content:space-between; color:var(--muted);
-      font:10px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase;
+    .assembly-heading{
+      position:absolute;z-index:20;top:16px;right:22px;left:22px;
+      display:flex;justify-content:space-between;color:var(--muted);
+      font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase
     }
-    .state { color:var(--gold); }
-    .reset {
-      position:absolute; z-index:25; right:22px; top:43px; padding:7px 10px;
-      border:1px solid rgba(201,218,183,.25); border-radius:3px; color:#c6d0bd;
-      background:rgba(255,255,255,.03); cursor:pointer; font:9px Arial,sans-serif; letter-spacing:.1em;
-    }
-
-    .stone-wall {
-      position:absolute; z-index:3; left:50%; top:72px; width:min(700px,68%);
-      height:260px; transform:translateX(-50%);
-      border:1px solid rgba(201,218,183,.22);
-      background:
-        repeating-linear-gradient(90deg,transparent 0 68px,rgba(194,205,177,.07) 69px 71px),
-        repeating-linear-gradient(0deg,transparent 0 62px,rgba(194,205,177,.06) 63px 65px),
-        linear-gradient(145deg,#4c5a50,#26372f 62%,#1d2e27);
-      box-shadow:inset 0 0 34px rgba(5,15,12,.55),0 16px 28px rgba(0,0,0,.28);
-    }
-    .stone-wall::before,
-    .stone-wall::after {
-      content:""; position:absolute; width:2px; height:74%; top:13%;
-      background:rgba(18,29,24,.85); opacity:.7;
-    }
-    .stone-wall::before { left:33%; transform:rotate(9deg); }
-    .stone-wall::after { right:29%; transform:rotate(-7deg); }
-
-    .spectral-beam {
-      position:absolute; z-index:5; left:-8%; top:150px; width:116%; height:105px;
-      opacity:.18; transform:rotate(-4deg);
-      background:linear-gradient(90deg,
-        transparent 0%,rgba(160,118,255,.25) 18%,rgba(101,180,255,.38) 38%,
-        rgba(119,225,164,.38) 58%,rgba(238,215,103,.42) 78%,rgba(237,118,112,.25) 100%);
-      filter:blur(3px); clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);
-      transition:opacity .8s,filter .8s;
-    }
-    .chamber.dispersed .spectral-beam { opacity:.42; filter:blur(1px); }
-
-    .wall-symbols {
-      position:absolute; z-index:8; inset:0; display:flex;
-      align-items:center; justify-content:center; gap:clamp(18px,5vw,58px);
-    }
-    .wall-symbol {
-      display:grid; width:82px; height:82px; place-items:center;
-      border:1px solid transparent; border-radius:50%;
-      color:transparent; font-size:44px; line-height:1;
-      text-shadow:none; opacity:.08;
-      transition:color .9s,border-color .9s,text-shadow .9s,opacity .9s,transform .9s;
-    }
-    .chamber.dispersed .wall-symbol {
-      color:#d6edbd; border-color:rgba(213,231,181,.18);
-      text-shadow:0 0 12px rgba(169,229,153,.78);
-      opacity:.9; transform:translateY(-4px);
-    }
-    .wall-symbol:nth-child(1) { transition-delay:.15s; }
-    .wall-symbol:nth-child(2) { transition-delay:.45s; }
-    .wall-symbol:nth-child(3) { transition-delay:.75s; }
-    .wall-symbol:nth-child(4) { transition-delay:1.05s; }
-
-    .spectroscope {
-      position:absolute; z-index:12; left:50%; bottom:244px;
-      width:132px; height:132px; transform:translateX(-50%);
-      border:1px solid rgba(211,220,171,.45); border-radius:50%;
-      background:radial-gradient(circle,rgba(223,238,177,.13),rgba(45,91,68,.48) 58%,rgba(17,38,31,.92));
-      box-shadow:0 0 18px rgba(163,210,143,.12),inset 0 0 18px rgba(5,20,14,.72);
-    }
-    .spectroscope::before {
-      content:""; position:absolute; inset:20px; border:1px solid rgba(227,217,174,.24); border-radius:50%;
-    }
-    .spectroscope::after {
-      content:""; position:absolute; width:14px; height:14px; left:50%; top:50%;
-      border:1px solid #e1d48f; border-radius:50%; transform:translate(-50%,-50%);
-    }
-    .dispersion-bar {
-      position:absolute; z-index:11; left:50%; bottom:214px; width:310px; height:12px;
-      transform:translateX(-50%); border-radius:3px;
-      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680);
-      opacity:.38; transition:opacity .6s,box-shadow .6s;
-    }
-    .chamber.dispersed .dispersion-bar { opacity:.9; box-shadow:0 0 12px rgba(133,190,173,.38); }
-    .dispersion-bar i {
-      position:absolute; top:-4px; bottom:-4px; width:3px;
-      background:#111613; box-shadow:0 0 3px #111613;
+    .state{color:var(--gold)}
+    .reset{
+      position:absolute;z-index:25;right:22px;top:43px;padding:7px 10px;
+      border:1px solid rgba(201,218,183,.25);border-radius:3px;color:#c6d0bd;
+      background:rgba(255,255,255,.03);cursor:pointer;font:9px Arial,sans-serif;letter-spacing:.1em
     }
 
-    .tablet {
-      position:absolute; z-index:15; left:50%; bottom:28px; width:min(760px,82%);
-      min-height:154px; transform:translateX(-50%);
-      border:1px solid rgba(201,218,183,.18); border-radius:7px;
-      background:rgba(8,24,19,.91); padding:14px 16px;
+    .source{
+      position:absolute;z-index:5;top:118px;width:82px;height:82px;
+      border:1px solid rgba(230,220,169,.42);border-radius:50%;
+      background:radial-gradient(circle,rgba(255,245,190,.44),rgba(83,112,82,.5) 48%,rgba(18,44,35,.92));
+      box-shadow:0 0 18px rgba(232,210,143,.18)
     }
-    .tablet-heading {
-      display:flex; justify-content:space-between; margin-bottom:10px;
-      color:#ccd7c2; font:9px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+    .source.left{left:4%}.source.right{right:4%}
+    .source::after{
+      content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;
+      border:1px solid #e1d48f;border-radius:50%;transform:translate(-50%,-50%)
     }
-    .sequence-row { display:flex; justify-content:center; gap:8px; margin-bottom:10px; }
-    .sequence-slot {
-      display:grid; width:54px; height:54px; place-items:center;
-      border:1px solid rgba(201,218,183,.18); border-radius:5px;
-      color:#7f9182; background:rgba(255,255,255,.025); font-size:20px;
-    }
-    .sequence-slot.filled {
-      border-color:rgba(174,239,174,.55); color:#d9edc3;
-      background:rgba(81,137,95,.12);
-    }
-    .element-buttons { display:flex; justify-content:center; gap:7px; }
-    .element-button {
-      min-width:74px; padding:8px 9px;
-      border:1px solid rgba(201,218,183,.18); border-radius:4px;
-      color:#dce5d1; background:rgba(255,255,255,.025); cursor:pointer;
-      font:10px Arial,sans-serif; letter-spacing:.07em; text-transform:uppercase;
-    }
-    .element-button:hover { border-color:#eadb9e; }
-    .element-button.selected { border-color:#a9efad; color:#d8efc2; }
 
-    .stone-panel {
-      position:absolute; z-index:7; right:6%; bottom:0; width:24%; height:92%;
-      border:1px solid rgba(201,218,183,.2); border-left-width:3px;
-      background:linear-gradient(145deg,#4a594f,#26372f);
-      box-shadow:inset 0 0 20px rgba(5,15,12,.48);
-      transition:transform 1.2s cubic-bezier(.2,.75,.25,1),opacity .8s;
+    .prism{
+      position:absolute;z-index:7;top:150px;width:170px;height:190px;
+      background:linear-gradient(135deg,rgba(205,233,190,.28),rgba(69,126,91,.42) 54%,rgba(22,61,47,.82));
+      clip-path:polygon(50% 0,100% 82%,88% 100%,12% 100%,0 82%);
+      border:2px solid rgba(181,237,174,.56);
+      filter:drop-shadow(0 0 16px rgba(146,235,153,.38));
+      transition:border-color .6s,filter .6s
     }
-    .stone-panel::after {
-      content:""; position:absolute; inset:18px; border:1px solid rgba(210,211,178,.12);
+    .prism.left{left:19%;transform:rotate(-7deg)}
+    .prism.right{right:19%;transform:rotate(7deg)}
+    .assembly.synced .prism{
+      border-color:#b9eeb5;filter:drop-shadow(0 0 24px rgba(146,235,153,.72))
     }
-    .chamber.opened .stone-panel { transform:translateX(92%); opacity:.25; }
-    .hidden-passage {
-      position:absolute; z-index:4; right:5%; bottom:0; width:26%; height:92%;
-      background:radial-gradient(ellipse at 60% 55%,rgba(145,221,151,.22),transparent 45%),
-        linear-gradient(180deg,#10251d,#09130f);
-      opacity:0; transition:opacity 1s .5s;
+    .prism::after{
+      content:"";position:absolute;inset:28px 32px 22px;
+      border-left:1px solid rgba(222,255,203,.24);border-right:1px solid rgba(222,255,203,.16)
     }
-    .chamber.opened .hidden-passage { opacity:1; }
 
-    .completion {
-      position:absolute; z-index:30; left:50%; top:185px; width:min(430px,calc(100% - 40px));
-      padding:18px 22px; border:1px solid rgba(182,238,178,.48); border-radius:5px;
-      background:rgba(14,43,32,.96); text-align:center; opacity:0; pointer-events:none;
-      transform:translate(-50%,8px); transition:.5s;
+    .incoming{
+      position:absolute;z-index:4;top:158px;height:5px;width:19%;
+      background:linear-gradient(90deg,transparent,#ede2ad,transparent);
+      filter:drop-shadow(0 0 7px rgba(238,218,148,.7))
     }
-    .chamber.opened .completion { opacity:1; pointer-events:auto; transform:translate(-50%,0); }
-    .completion strong { display:block; color:#d3f1b7; font-size:20px; font-weight:400; }
-    .completion span { color:var(--muted); font-size:12px; }
-    .completion button {
-      margin-top:11px; padding:8px 12px;
-      border:1px solid rgba(178,238,174,.55); border-radius:3px;
-      color:#dff2c9; background:rgba(116,181,119,.12); cursor:pointer;
-      font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+    .incoming.left{left:10%;transform:rotate(4deg)}
+    .incoming.right{right:10%;transform:rotate(-4deg)}
+
+    .outgoing{
+      position:absolute;z-index:4;top:200px;width:24%;height:5px;
+      background:linear-gradient(90deg,#dbe6b5,rgba(137,220,149,.65),transparent);
+      filter:drop-shadow(0 0 8px rgba(137,220,149,.7));
+      opacity:.72
     }
-    .inscription-feedback {
-      position:absolute; z-index:18; left:50%; bottom:190px; width:min(520px,70%);
-      margin:0; transform:translateX(-50%); text-align:center;
-      color:#d9d3a9; font-size:13px; font-style:italic;
+    .outgoing.left{left:31%;transform:rotate(20deg)}
+    .outgoing.right{right:31%;transform:rotate(-20deg);transform-origin:right}
+    .overlap{
+      position:absolute;z-index:6;left:50%;top:210px;width:120px;height:120px;
+      transform:translateX(-50%);
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(199,239,169,.22),rgba(111,168,139,.12) 46%,transparent 70%);
+      filter:blur(2px);transition:box-shadow .6s,background .6s
+    }
+    .assembly.synced .overlap{
+      background:radial-gradient(circle,rgba(227,255,194,.56),rgba(111,168,139,.22) 46%,transparent 70%);
+      box-shadow:0 0 38px rgba(159,236,163,.6)
+    }
+
+    .spectra{
+      position:absolute;z-index:10;left:50%;bottom:184px;width:min(760px,82%);
+      transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:12px
+    }
+    .spectrum-card{
+      border:1px solid rgba(201,218,183,.16);border-radius:6px;
+      background:rgba(8,24,19,.88);padding:10px 12px
+    }
+    .spectrum-card h2{
+      margin:0 0 7px;color:#ccd7c2;font:9px Arial,sans-serif;
+      letter-spacing:.12em;text-transform:uppercase
+    }
+    .spectrum-bar{
+      position:relative;height:14px;border-radius:3px;
+      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680)
+    }
+    .absorption{
+      position:absolute;z-index:2;top:-4px;bottom:-4px;width:3px;
+      background:#101513;box-shadow:0 0 3px #101513
+    }
+    .absorption.shared{
+      transition:background .5s,box-shadow .5s
+    }
+    .assembly.identified .absorption.shared{
+      background:#e5efb7;box-shadow:0 0 8px 2px rgba(213,238,176,.9)
+    }
+    .shared-property{
+      margin-top:8px;color:#97a79a;font-size:11px
+    }
+    .assembly.identified .shared-property{color:#d3edbd}
+
+    .element-choice{
+      position:absolute;z-index:16;left:50%;bottom:128px;width:min(560px,72%);
+      transform:translateX(-50%);display:flex;justify-content:center;gap:8px
+    }
+    .element-button{
+      min-width:92px;padding:8px 9px;border:1px solid rgba(201,218,183,.18);border-radius:4px;
+      color:#dce5d1;background:rgba(255,255,255,.025);cursor:pointer;
+      font:10px Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase
+    }
+    .element-button:hover{border-color:#eadb9e}
+    .element-button.correct{border-color:#a9efad;background:rgba(81,137,95,.16);color:#d8efc2}
+    .element-button.incorrect{border-color:#df8069}
+    .element-button:disabled{cursor:default;opacity:.55}
+
+    .polarity-row{
+      position:absolute;z-index:18;left:50%;bottom:28px;transform:translateX(-50%);
+      display:flex;gap:12px
+    }
+    .polarity-block{
+      position:relative;width:82px;height:82px;border:1px solid rgba(195,218,176,.38);
+      border-radius:38% 38% 22% 22%;color:#eef3d7;
+      background:linear-gradient(145deg,#47795e,#275542 62%,#1b3c31);
+      box-shadow:inset 0 0 16px rgba(8,30,22,.62),0 8px 14px rgba(0,0,0,.28);
+      cursor:pointer;transition:.25s
+    }
+    .polarity-block:hover{transform:translateY(-4px);border-color:#eadb9e}
+    .polarity-block.selected{border-color:#f1df9f;box-shadow:0 0 18px rgba(232,207,127,.5)}
+    .polarity-block.connected{border-color:#a9efad;box-shadow:0 0 20px rgba(127,239,150,.68);cursor:default}
+    .polarity-block.failed{border-color:#df8069;animation:shake .32s ease-in-out 1}
+    .charge{
+      position:absolute;top:-7px;right:-5px;display:grid;width:24px;height:24px;place-items:center;
+      border:1px solid rgba(234,219,158,.45);border-radius:50%;background:#16372d;
+      color:#f1df9f;font:15px Arial,sans-serif
+    }
+    .element-name{display:block;margin-top:20px;font-size:12px}
+    @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+    .connection-layer{position:absolute;z-index:14;inset:0;width:100%;height:100%;pointer-events:none}
+    .twin-line{
+      fill:none;stroke:#b2edb0;stroke-width:5;stroke-linecap:round;
+      filter:drop-shadow(0 0 9px rgba(132,239,149,.92));
+      stroke-dasharray:700;stroke-dashoffset:700;animation:draw .8s ease-out forwards
+    }
+    .twin-line.failed{stroke:#df8069;filter:drop-shadow(0 0 6px rgba(223,128,105,.7))}
+    @keyframes draw{to{stroke-dashoffset:0}}
+
+    .feedback{
+      position:absolute;z-index:22;left:50%;top:72px;width:min(560px,70%);
+      margin:0;transform:translateX(-50%);text-align:center;
+      color:#d9d3a9;font-size:13px;font-style:italic
+    }
+    .completion{
+      position:absolute;z-index:30;left:50%;top:180px;width:min(430px,calc(100% - 40px));
+      padding:18px 22px;border:1px solid rgba(182,238,178,.48);border-radius:5px;
+      background:rgba(14,43,32,.96);text-align:center;opacity:0;pointer-events:none;
+      transform:translate(-50%,8px);transition:.5s
+    }
+    .assembly.synced .completion{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+    .completion strong{display:block;color:#d3f1b7;font-size:20px;font-weight:400}
+    .completion span{color:var(--muted);font-size:12px}
+    .completion button{
+      margin-top:11px;padding:8px 12px;border:1px solid rgba(178,238,174,.55);border-radius:3px;
+      color:#dff2c9;background:rgba(116,181,119,.12);cursor:pointer;
+      font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
     }
 
     @media(max-width:720px){
       main{width:calc(100% - 24px);padding-top:32px}.chapter{max-width:150px;text-align:right}
-      .chamber{min-height:700px}.stone-wall{top:82px;width:92%;height:250px}
-      .spectroscope{bottom:292px}.dispersion-bar{bottom:264px;width:240px}
-      .tablet{bottom:28px;width:92%;min-height:190px}.element-buttons{flex-wrap:wrap}
-      .element-button{min-width:64px}.wall-symbol{width:58px;height:58px;font-size:30px}
-      .wall-symbols{gap:8px}.inscription-feedback{bottom:230px;width:88%}.completion{top:174px}
-      .stone-panel{width:35%}.hidden-passage{width:37%}.reset{right:12px}
+      .assembly{min-height:700px}.prism{width:120px;height:150px;top:170px}.prism.left{left:12%}.prism.right{right:12%}
+      .source{width:58px;height:58px}.incoming{top:190px}.spectra{bottom:210px;width:92%}
+      .element-choice{bottom:150px;width:92%}.element-button{min-width:78px}.polarity-row{bottom:28px}
+      .polarity-block{width:68px;height:68px}.feedback{top:64px;width:88%}.completion{top:170px}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
@@ -219,60 +225,70 @@
   <div class="scene">
     <header class="topbar">
       <div class="brand">The Imperial Garden</div>
-      <div class="chapter">Spectral inscription · Chapter VII</div>
+      <div class="chapter">Twin prism assembly · Chapter VIII</div>
     </header>
     <main>
-      <p class="eyebrow">The unseen wall</p>
-      <h1>Reveal the ancient inscription.</h1>
-      <p class="intro">Dispersed light exposes four spectral symbols across an apparently empty stone wall. Examine their absorption lines and enter the hidden elemental sequence.</p>
+      <p class="eyebrow">The overlapping spectrum</p>
+      <h1>Synchronize the twin prisms.</h1>
+      <p class="intro">Two separate light sources produce overlapping spectral bands. Examine each absorption pattern, isolate their shared elemental property, then connect the optical mechanisms.</p>
 
-      <section class="chamber" id="chamber" aria-label="Invisible inscription chamber">
-        <div class="chamber-heading">
-          <span>Jade spectroscope · Sequence lock</span><span class="state" id="state" aria-live="polite">Hidden</span>
+      <section class="assembly" id="assembly" aria-label="Twin prism spectral assembly">
+        <div class="assembly-heading">
+          <span>Optical comparison</span><span class="state" id="state" aria-live="polite">Prisms independent</span>
         </div>
-        <button class="reset" id="reset" type="button">Reset inscription</button>
+        <button class="reset" id="reset" type="button">Reset assembly</button>
 
-        <div class="hidden-passage"></div>
-        <div class="stone-panel"></div>
-        <div class="stone-wall">
-          <div class="spectral-beam"></div>
-          <div class="wall-symbols" aria-label="Invisible spectral symbols">
-            <span class="wall-symbol" data-element="sodium">Na</span>
-            <span class="wall-symbol" data-element="helium">He</span>
-            <span class="wall-symbol" data-element="emerald">Em</span>
-            <span class="wall-symbol" data-element="cobalt">Co</span>
+        <div class="source left"></div><div class="source right"></div>
+        <div class="incoming left"></div><div class="incoming right"></div>
+        <div class="prism left"></div><div class="prism right"></div>
+        <div class="outgoing left"></div><div class="outgoing right"></div>
+        <div class="overlap"></div>
+
+        <p class="feedback" id="feedback" aria-live="polite">Compare the absorption lines. One shared element appears in both spectra.</p>
+
+        <div class="spectra">
+          <div class="spectrum-card">
+            <h2>Source A · Jade spectrum</h2>
+            <div class="spectrum-bar">
+              <i class="absorption" style="left:18%"></i>
+              <i class="absorption shared" style="left:43%"></i>
+              <i class="absorption" style="left:67%"></i>
+              <i class="absorption" style="left:82%"></i>
+            </div>
+            <div class="shared-property">Distinctive shared line: 43%</div>
+          </div>
+          <div class="spectrum-card">
+            <h2>Source B · Azure spectrum</h2>
+            <div class="spectrum-bar">
+              <i class="absorption" style="left:12%"></i>
+              <i class="absorption shared" style="left:43%"></i>
+              <i class="absorption" style="left:58%"></i>
+              <i class="absorption" style="left:91%"></i>
+            </div>
+            <div class="shared-property">Distinctive shared line: 43%</div>
           </div>
         </div>
 
-        <div class="spectroscope" aria-label="Jade spectroscope examining the inscription"></div>
-        <div class="dispersion-bar" aria-label="Dispersed light absorption pattern">
-          <i style="left:16%"></i><i style="left:32%"></i><i style="left:48%"></i><i style="left:67%"></i><i style="left:84%"></i>
+        <div class="element-choice" aria-label="Shared elemental property">
+          <button class="element-button" type="button" data-element="emerald">Emerald</button>
+          <button class="element-button" type="button" data-element="cobalt">Cobalt</button>
+          <button class="element-button" type="button" data-element="helium">Helium</button>
         </div>
 
-        <p class="inscription-feedback" id="feedback" aria-live="polite">Disperse light across the wall to reveal the spectral symbols.</p>
-
-        <div class="tablet">
-          <div class="tablet-heading">
-            <span>Jade tablet · Hidden sequence</span><span id="tablet-count">0 / 4 entered</span>
-          </div>
-          <div class="sequence-row" id="sequence-row" aria-label="Entered elemental sequence">
-            <span class="sequence-slot" data-slot="0">·</span>
-            <span class="sequence-slot" data-slot="1">·</span>
-            <span class="sequence-slot" data-slot="2">·</span>
-            <span class="sequence-slot" data-slot="3">·</span>
-          </div>
-          <div class="element-buttons" aria-label="Elemental sequence controls">
-            <button class="element-button" type="button" data-enter="sodium">Na · Sodium</button>
-            <button class="element-button" type="button" data-enter="helium">He · Helium</button>
-            <button class="element-button" type="button" data-enter="emerald">Em · Emerald</button>
-            <button class="element-button" type="button" data-enter="cobalt">Co · Cobalt</button>
-          </div>
+        <svg class="connection-layer" id="connection-layer" aria-hidden="true"></svg>
+        <div class="polarity-row" aria-label="Twin prism polarity blocks">
+          <button class="polarity-block" type="button" data-polarity="positive" data-element="cobalt">
+            <span class="charge">+</span><span class="element-name">Cobalt</span>
+          </button>
+          <button class="polarity-block" type="button" data-polarity="negative" data-element="cobalt">
+            <span class="charge">−</span><span class="element-name">Azure</span>
+          </button>
         </div>
 
         <div class="completion" role="status">
-          <strong>Concealed passage revealed</strong>
-          <span>The spectral chamber has opened beyond the stone panel.</span>
-          <button id="enter" type="button">Enter the spectral chamber</button>
+          <strong>Twin Prism Assembly Operational</strong>
+          <span>The prisms synchronize and the next imperial garden section is unlocked.</span>
+          <button id="continue" type="button">Continue through the garden</button>
         </div>
       </section>
     </main>
@@ -280,77 +296,95 @@
 
   <script>
     (() => {
-      const chamber=document.getElementById("chamber");
+      const assembly=document.getElementById("assembly");
       const state=document.getElementById("state");
       const feedback=document.getElementById("feedback");
-      const count=document.getElementById("tablet-count");
-      const slots=Array.from(document.querySelectorAll(".sequence-slot"));
-      const buttons=Array.from(document.querySelectorAll(".element-button"));
+      const layer=document.getElementById("connection-layer");
+      const choices=Array.from(document.querySelectorAll(".element-button"));
+      const blocks=Array.from(document.querySelectorAll(".polarity-block"));
       const reset=document.getElementById("reset");
-      const enter=document.getElementById("enter");
-      let revealed=false;
-      let sequence=[];
-      const answer=["sodium","helium","emerald","cobalt"];
-      const symbols={sodium:"Na",helium:"He",emerald:"Em",cobalt:"Co"};
+      const continueButton=document.getElementById("continue");
+      let identified=false,selected=null;
 
-      function render(){
-        slots.forEach((slot,index)=>{
-          slot.textContent=index<sequence.length?symbols[sequence[index]]:"·";
-          slot.classList.toggle("filled",index<sequence.length);
-        });
-        count.textContent=`${sequence.length} / 4 entered`;
+      function center(element){
+        const a=assembly.getBoundingClientRect(),b=element.getBoundingClientRect();
+        return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2};
+      }
+      function draw(first,second,failed=false){
+        const from=center(first),to=center(second);
+        const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+        path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-60}, ${to.x} ${from.y-60}, ${to.x} ${to.y}`);
+        path.setAttribute("class",failed?"twin-line failed":"twin-line");
+        layer.appendChild(path);
+      }
+      function clearSelected(){
+        if(selected)selected.classList.remove("selected");
+        selected=null;
       }
 
-      const spectroscope=document.querySelector(".spectroscope");
-      spectroscope.addEventListener("click",()=>{
-        if(!revealed){
-          revealed=true;
-          chamber.classList.add("dispersed");
-          state.textContent="Revealed";
-          feedback.textContent="The wall resolves: Na, He, Em, Co. The absorption sequence follows left to right.";
-        }
+      choices.forEach((choice)=>{
+        choice.addEventListener("click",()=>{
+          if(identified||choice.disabled)return;
+          if(choice.dataset.element==="cobalt"){
+            identified=true;
+            choice.classList.add("correct");
+            choices.forEach((option)=>option.disabled=true);
+            choice.disabled=false;
+            assembly.classList.add("identified");
+            state.textContent="Shared property identified";
+            feedback.textContent="Cobalt is the shared element. Activate its positive block, then find the opposite-polarity Azure block.";
+          }else{
+            choice.classList.add("incorrect");
+            choice.disabled=true;
+            feedback.textContent="That element does not match the shared absorption line.";
+          }
+        });
       });
 
-      buttons.forEach((button)=>{
-        button.addEventListener("click",()=>{
-          if(!revealed){
-            feedback.textContent="Disperse light with the jade spectroscope before entering the sequence.";
+      blocks.forEach((block)=>{
+        block.addEventListener("click",()=>{
+          if(!identified){
+            feedback.textContent="Identify the shared elemental property before connecting the prisms.";
             return;
           }
-          if(chamber.classList.contains("opened")) return;
-          if(sequence.length>=4) sequence=[];
-          sequence.push(button.dataset.enter);
-          render();
-          button.classList.add("selected");
-          setTimeout(()=>button.classList.remove("selected"),300);
-
-          if(sequence.length===4){
-            if(sequence.every((value,index)=>value===answer[index])){
-              state.textContent="Sequence accepted";
-              feedback.textContent="The sequence is complete. The stone mechanism releases.";
-              chamber.classList.add("opened");
-            }else{
-              state.textContent="Sequence rejected";
-              feedback.textContent="The absorption pattern is not matched. Reset the tablet and follow Na, He, Em, Co.";
-              sequence=[];
-              setTimeout(render,650);
-            }
-          }else{
-            feedback.textContent=`${sequence.length} of 4 elemental symbols entered. Continue the revealed sequence.`;
+          if(assembly.classList.contains("synced"))return;
+          if(!selected){
+            selected=block;block.classList.add("selected");
+            feedback.textContent=`${block.querySelector(".element-name").textContent} carries ${block.dataset.polarity} polarity.`;
+            return;
           }
+          if(selected===block){clearSelected();feedback.textContent="The polarity selection was cancelled.";return}
+          if(selected.dataset.polarity===block.dataset.polarity){
+            draw(selected,block,true);
+            selected.classList.add("failed");block.classList.add("failed");
+            const first=selected;
+            setTimeout(()=>{first.classList.remove("failed");block.classList.remove("failed")},420);
+            clearSelected();
+            feedback.textContent="Matching polarity does not stabilize the prisms. Opposite charges are required.";
+            return;
+          }
+          draw(selected,block);
+          selected.classList.remove("selected");selected.classList.add("connected");
+          block.classList.add("connected");clearSelected();
+          state.textContent="Prisms synchronized";
+          feedback.textContent="The Cobalt current synchronizes both spectral bands.";
+          assembly.classList.add("synced");
         });
       });
 
       reset.addEventListener("click",()=>{
-        revealed=false;sequence=[];
-        chamber.classList.remove("dispersed","opened");
-        state.textContent="Hidden";count.textContent="0 / 4 entered";
-        feedback.textContent="Disperse light across the wall to reveal the spectral symbols.";
-        render();
+        identified=false;clearSelected();
+        assembly.classList.remove("identified","synced");layer.replaceChildren();
+        state.textContent="Prisms independent";
+        feedback.textContent="Compare the absorption lines. One shared element appears in both spectra.";
+        choices.forEach((choice)=>{
+          choice.classList.remove("correct","incorrect");choice.disabled=false;
+        });
+        blocks.forEach((block)=>block.classList.remove("selected","connected","failed"));
       });
 
-      enter.addEventListener("click",()=>{
-        feedback.textContent="You enter the newly discovered spectral chamber. The investigation continues.";
+      continueButton.addEventListener("click",()=>{
+        feedback.textContent="The twin prism assembly remains stable. The next garden section is unlocked.";
       });
     })();
   </script>
