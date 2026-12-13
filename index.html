@@ -4,214 +4,213 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10241d">
-  <title>The Imperial Light Gallery</title>
+  <title>The Invisible Inscription Chamber</title>
   <style>
     :root {
-      color-scheme:dark; --ink:#edf3df; --muted:#abbba9; --gold:#e6cb86;
+      color-scheme: dark;
+      --ink:#edf3df; --muted:#abbba9; --gold:#e6cb86;
       --jade:#91d6a3; --line:rgba(201,218,183,.15);
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;min-height:100vh;color:var(--ink);
-      background:radial-gradient(circle at 50% 14%,rgba(226,201,128,.18),transparent 22rem),
-        linear-gradient(180deg,#354a43 0%,#1d332b 58%,#10231d 100%);
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      background:radial-gradient(circle at 50% 16%,rgba(226,201,128,.16),transparent 22rem),
+        linear-gradient(180deg,#2f4540 0%,#1c322b 58%,#101f1b 100%);
       font:15px/1.5 Georgia,"Times New Roman",serif;
     }
-    button{font:inherit}
-    .scene{min-height:100vh;position:relative;overflow:hidden}
-    .scene::before{
-      content:"";position:absolute;inset:51% -10% -20%;
+    button { font:inherit; }
+    .scene { min-height:100vh; position:relative; overflow:hidden; }
+    .scene::before {
+      content:""; position:absolute; inset:52% -10% -20%;
       background:repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(145,174,129,.08) 5.7%,transparent 6%);
-      transform:perspective(280px) rotateX(42deg);transform-origin:bottom;
+      transform:perspective(280px) rotateX(42deg); transform-origin:bottom;
     }
-    .topbar{
-      position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
-      padding:20px clamp(20px,5vw,72px);border-bottom:1px solid rgba(226,232,210,.12);
-      background:rgba(10,25,20,.38);backdrop-filter:blur(8px);
+    .topbar {
+      position:relative; z-index:20; display:flex; justify-content:space-between; align-items:center;
+      padding:20px clamp(20px,5vw,72px); border-bottom:1px solid rgba(226,232,210,.12);
+      background:rgba(10,25,20,.38); backdrop-filter:blur(8px);
     }
-    .brand,.chapter{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-    .brand{color:#e8dfc2}.chapter{color:var(--muted)}
-    main{position:relative;z-index:2;width:min(1180px,calc(100% - 40px));margin:auto;padding:42px 0 40px}
-    .eyebrow{margin:0 0 8px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-    h1{margin:0;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.02}
-    .intro{max-width:720px;margin:14px 0 24px;color:#c4d0bf;font-size:16px}
+    .brand,.chapter { font:11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .brand { color:#e8dfc2; } .chapter { color:var(--muted); }
+    main { position:relative; z-index:2; width:min(1120px,calc(100% - 40px)); margin:auto; padding:42px 0 40px; }
+    .eyebrow { margin:0 0 8px; color:var(--gold); font:11px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(38px,5vw,58px); font-weight:400; line-height:1.02; }
+    .intro { max-width:700px; margin:14px 0 24px; color:#c4d0bf; font-size:16px; }
 
-    .gallery{
-      position:relative;min-height:610px;overflow:hidden;
-      border:1px solid var(--line);border-radius:8px;
+    .chamber {
+      position:relative; min-height:620px; overflow:hidden;
+      border:1px solid var(--line); border-radius:8px;
       background:
-        radial-gradient(ellipse at 50% 72%,rgba(144,205,151,.14),transparent 38%),
-        linear-gradient(180deg,rgba(25,44,38,.96),rgba(10,26,21,.97));
+        radial-gradient(ellipse at 50% 54%,rgba(154,210,157,.12),transparent 38%),
+        linear-gradient(180deg,rgba(27,45,39,.96),rgba(10,24,20,.97));
       box-shadow:0 28px 90px rgba(0,0,0,.25);
     }
-    .gallery-heading{
-      position:absolute;z-index:20;top:16px;right:22px;left:22px;
-      display:flex;justify-content:space-between;color:var(--muted);
-      font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase
+    .chamber-heading {
+      position:absolute; z-index:20; top:16px; right:22px; left:22px;
+      display:flex; justify-content:space-between; color:var(--muted);
+      font:10px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase;
     }
-    .progress{color:var(--gold)}
-    .reset{
-      position:absolute;z-index:25;right:22px;top:43px;padding:7px 10px;
-      border:1px solid rgba(201,218,183,.25);border-radius:3px;color:#c6d0bd;
-      background:rgba(255,255,255,.03);cursor:pointer;font:9px Arial,sans-serif;letter-spacing:.1em
-    }
-
-    .wall-lock{
-      position:absolute;z-index:6;top:88px;width:138px;height:82px;
-      border:1px solid rgba(201,218,183,.24);border-radius:6px;
-      background:linear-gradient(145deg,rgba(68,83,69,.82),rgba(28,46,37,.94));
-      box-shadow:inset 0 0 16px rgba(5,15,11,.65),0 9px 18px rgba(0,0,0,.25);
-      text-align:center;transition:border-color .45s,box-shadow .45s,transform .45s;
-    }
-    .wall-lock.left{left:3%}.wall-lock.center{left:50%;transform:translateX(-50%);top:62px}
-    .wall-lock.right{right:3%}
-    .wall-lock .lock-name{display:block;margin-top:21px;font-size:17px;color:#dde5cf}
-    .wall-lock .lock-status{display:block;margin-top:3px;color:#97a79a;font:9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
-    .wall-lock.active{
-      border-color:rgba(174,239,174,.68);transform:translateY(-3px);
-      box-shadow:0 0 21px rgba(132,225,148,.55),inset 0 0 16px rgba(38,83,52,.45)
-    }
-    .wall-lock.center.active{transform:translateX(-50%) translateY(-3px)}
-    .wall-lock.active .lock-status{color:#cfeab9}
-
-    .prism-stage{
-      position:absolute;z-index:4;left:50%;top:180px;width:760px;height:230px;
-      transform:translateX(-50%);
-    }
-    .prism{
-      position:absolute;top:34px;width:112px;height:130px;
-      background:linear-gradient(135deg,rgba(223,235,192,.28),rgba(82,126,99,.38) 54%,rgba(29,64,49,.82));
-      clip-path:polygon(50% 0,100% 82%,88% 100%,12% 100%,0 82%);
-      border:2px solid rgba(190,218,171,.48);
-      filter:drop-shadow(0 0 14px rgba(160,218,158,.32));
-    }
-    .prism.red{left:2%;background:linear-gradient(135deg,rgba(255,190,176,.28),rgba(143,79,76,.45),rgba(54,32,32,.82))}
-    .prism.green{left:50%;transform:translateX(-50%);top:18px}
-    .prism.blue{right:2%;background:linear-gradient(135deg,rgba(174,210,255,.28),rgba(70,102,143,.45),rgba(31,46,69,.82))}
-    .beam-in{
-      position:absolute;left:0;top:98px;width:36%;height:10px;
-      background:linear-gradient(90deg,transparent,#f1e2a4,#fff6cd);
-      filter:drop-shadow(0 0 9px rgba(239,222,145,.55));
-    }
-    .spectrum{
-      position:absolute;left:15%;right:15%;bottom:0;height:42px;
-      display:flex;align-items:center;gap:3px;
-    }
-    .band{
-      flex:1;height:12px;border-radius:4px;filter:blur(1px);opacity:.78;
-      box-shadow:0 0 8px currentColor
-    }
-    .band:nth-child(1){background:#a775ff;color:#a775ff}
-    .band:nth-child(2){background:#668dff;color:#668dff}
-    .band:nth-child(3){background:#63d8df;color:#63d8df}
-    .band:nth-child(4){background:#84e98e;color:#84e98e}
-    .band:nth-child(5){background:#f0df6e;color:#f0df6e}
-    .band:nth-child(6){background:#f69b52;color:#f69b52}
-    .band:nth-child(7){background:#eb6680;color:#eb6680}
-    .spectrum.red-spectrum{clip-path:polygon(0 55%,100% 0,100% 100%,0 100%)}
-    .spectrum.green-spectrum{bottom:-5px;transform:scaleY(.72)}
-    .spectrum.blue-spectrum{clip-path:polygon(0 0,100% 58%,100% 100%,0 48%)}
-    .band-line{
-      position:absolute;bottom:-6px;width:3px;height:28px;background:#101513;
-      box-shadow:0 0 4px #101513
+    .state { color:var(--gold); }
+    .reset {
+      position:absolute; z-index:25; right:22px; top:43px; padding:7px 10px;
+      border:1px solid rgba(201,218,183,.25); border-radius:3px; color:#c6d0bd;
+      background:rgba(255,255,255,.03); cursor:pointer; font:9px Arial,sans-serif; letter-spacing:.1em;
     }
 
-    .tablet{
-      position:absolute;z-index:10;left:50%;bottom:38px;width:min(720px,76%);
-      transform:translateX(-50%);border:1px solid rgba(201,218,183,.18);border-radius:7px;
-      background:rgba(8,24,19,.88);padding:14px 16px 12px;
+    .stone-wall {
+      position:absolute; z-index:3; left:50%; top:72px; width:min(700px,68%);
+      height:260px; transform:translateX(-50%);
+      border:1px solid rgba(201,218,183,.22);
+      background:
+        repeating-linear-gradient(90deg,transparent 0 68px,rgba(194,205,177,.07) 69px 71px),
+        repeating-linear-gradient(0deg,transparent 0 62px,rgba(194,205,177,.06) 63px 65px),
+        linear-gradient(145deg,#4c5a50,#26372f 62%,#1d2e27);
+      box-shadow:inset 0 0 34px rgba(5,15,12,.55),0 16px 28px rgba(0,0,0,.28);
     }
-    .tablet-heading{
-      display:flex;justify-content:space-between;margin-bottom:10px;
-      color:#ccd7c2;font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase
+    .stone-wall::before,
+    .stone-wall::after {
+      content:""; position:absolute; width:2px; height:74%; top:13%;
+      background:rgba(18,29,24,.85); opacity:.7;
     }
-    .pattern-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .pattern{
-      min-height:64px;border:1px solid rgba(201,218,183,.12);border-radius:5px;
-      background:rgba(255,255,255,.025);padding:8px
-    }
-    .pattern-name{display:block;margin-bottom:6px;font-size:12px;color:#cfd8c5}
-    .mini-spectrum{
-      position:relative;height:9px;border-radius:3px;
-      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680)
-    }
-    .mini-spectrum i{
-      position:absolute;top:-3px;bottom:-3px;width:2px;background:#101513
-    }
-    .pattern.active{border-color:rgba(174,239,174,.62);background:rgba(81,137,95,.14)}
-    .pattern.active .pattern-name{color:#d0efb8}
+    .stone-wall::before { left:33%; transform:rotate(9deg); }
+    .stone-wall::after { right:29%; transform:rotate(-7deg); }
 
-    .connection-layer{position:absolute;z-index:12;inset:0;width:100%;height:100%;pointer-events:none}
-    .gallery-line{
-      fill:none;stroke:#f1df9f;stroke-width:4;stroke-linecap:round;
-      filter:drop-shadow(0 0 8px rgba(230,203,134,.9));
-      stroke-dasharray:700;stroke-dashoffset:700;animation:draw .7s ease-out forwards
+    .spectral-beam {
+      position:absolute; z-index:5; left:-8%; top:150px; width:116%; height:105px;
+      opacity:.18; transform:rotate(-4deg);
+      background:linear-gradient(90deg,
+        transparent 0%,rgba(160,118,255,.25) 18%,rgba(101,180,255,.38) 38%,
+        rgba(119,225,164,.38) 58%,rgba(238,215,103,.42) 78%,rgba(237,118,112,.25) 100%);
+      filter:blur(3px); clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);
+      transition:opacity .8s,filter .8s;
     }
-    .gallery-line.failed{stroke:#df8069;filter:drop-shadow(0 0 6px rgba(223,128,105,.7))}
-    @keyframes draw{to{stroke-dashoffset:0}}
+    .chamber.dispersed .spectral-beam { opacity:.42; filter:blur(1px); }
 
-    .polarity-row{
-      position:absolute;z-index:14;left:50%;bottom:198px;transform:translateX(-50%);
-      display:flex;gap:10px
+    .wall-symbols {
+      position:absolute; z-index:8; inset:0; display:flex;
+      align-items:center; justify-content:center; gap:clamp(18px,5vw,58px);
     }
-    .polarity-block{
-      position:relative;width:78px;height:78px;border:1px solid rgba(195,218,176,.38);
-      border-radius:38% 38% 22% 22%;color:#eef3d7;
-      background:linear-gradient(145deg,#47795e,#275542 62%,#1b3c31);
-      box-shadow:inset 0 0 16px rgba(8,30,22,.62),0 8px 14px rgba(0,0,0,.28);
-      cursor:pointer;transition:.25s
+    .wall-symbol {
+      display:grid; width:82px; height:82px; place-items:center;
+      border:1px solid transparent; border-radius:50%;
+      color:transparent; font-size:44px; line-height:1;
+      text-shadow:none; opacity:.08;
+      transition:color .9s,border-color .9s,text-shadow .9s,opacity .9s,transform .9s;
     }
-    .polarity-block:hover{transform:translateY(-4px);border-color:#eadb9e}
-    .polarity-block.selected{border-color:#f1df9f;box-shadow:0 0 18px rgba(232,207,127,.5)}
-    .polarity-block.connected{border-color:#a9efad;box-shadow:0 0 20px rgba(127,239,150,.68);cursor:default}
-    .polarity-block.failed{border-color:#df8069;animation:shake .32s ease-in-out 1}
-    .polarity-block .charge{
-      position:absolute;top:-7px;right:-5px;display:grid;width:24px;height:24px;place-items:center;
-      border:1px solid rgba(234,219,158,.45);border-radius:50%;background:#16372d;
-      color:#f1df9f;font:15px Arial,sans-serif
+    .chamber.dispersed .wall-symbol {
+      color:#d6edbd; border-color:rgba(213,231,181,.18);
+      text-shadow:0 0 12px rgba(169,229,153,.78);
+      opacity:.9; transform:translateY(-4px);
     }
-    .polarity-block .element{display:block;margin-top:15px;font-size:12px}
-    @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    .wall-symbol:nth-child(1) { transition-delay:.15s; }
+    .wall-symbol:nth-child(2) { transition-delay:.45s; }
+    .wall-symbol:nth-child(3) { transition-delay:.75s; }
+    .wall-symbol:nth-child(4) { transition-delay:1.05s; }
 
-    .pathway{
-      position:absolute;z-index:3;left:50%;bottom:0;width:24%;height:170px;
-      transform:translateX(-50%);
-      background:linear-gradient(180deg,rgba(240,216,137,.04),rgba(240,216,137,.28));
-      clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
-      opacity:.12;transition:opacity .7s,box-shadow .7s
+    .spectroscope {
+      position:absolute; z-index:12; left:50%; bottom:244px;
+      width:132px; height:132px; transform:translateX(-50%);
+      border:1px solid rgba(211,220,171,.45); border-radius:50%;
+      background:radial-gradient(circle,rgba(223,238,177,.13),rgba(45,91,68,.48) 58%,rgba(17,38,31,.92));
+      box-shadow:0 0 18px rgba(163,210,143,.12),inset 0 0 18px rgba(5,20,14,.72);
     }
-    .gallery.complete .pathway{
-      opacity:1;
-      box-shadow:0 0 28px rgba(240,216,137,.55);
-      background:linear-gradient(180deg,rgba(240,216,137,.65),rgba(133,191,137,.38));
+    .spectroscope::before {
+      content:""; position:absolute; inset:20px; border:1px solid rgba(227,217,174,.24); border-radius:50%;
     }
-    .inscription{
-      position:absolute;z-index:22;left:50%;bottom:142px;width:min(540px,70%);
-      min-height:38px;margin:0;transform:translateX(-50%);
-      text-align:center;color:#d9d3a9;font-size:13px;font-style:italic
+    .spectroscope::after {
+      content:""; position:absolute; width:14px; height:14px; left:50%; top:50%;
+      border:1px solid #e1d48f; border-radius:50%; transform:translate(-50%,-50%);
     }
-    .completion{
-      position:absolute;z-index:30;left:50%;top:160px;width:min(430px,calc(100% - 40px));
-      padding:18px 22px;border:1px solid rgba(182,238,178,.48);border-radius:5px;
-      background:rgba(14,43,32,.96);text-align:center;opacity:0;pointer-events:none;
-      transform:translate(-50%,8px);transition:.5s
+    .dispersion-bar {
+      position:absolute; z-index:11; left:50%; bottom:214px; width:310px; height:12px;
+      transform:translateX(-50%); border-radius:3px;
+      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680);
+      opacity:.38; transition:opacity .6s,box-shadow .6s;
     }
-    .gallery.complete .completion{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-    .completion strong{display:block;color:#d3f1b7;font-size:20px;font-weight:400}
-    .completion span{color:var(--muted);font-size:12px}
-    .completion button{
-      margin-top:11px;padding:8px 12px;border:1px solid rgba(178,238,174,.55);border-radius:3px;
-      color:#dff2c9;background:rgba(116,181,119,.12);cursor:pointer;
-      font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
+    .chamber.dispersed .dispersion-bar { opacity:.9; box-shadow:0 0 12px rgba(133,190,173,.38); }
+    .dispersion-bar i {
+      position:absolute; top:-4px; bottom:-4px; width:3px;
+      background:#111613; box-shadow:0 0 3px #111613;
+    }
+
+    .tablet {
+      position:absolute; z-index:15; left:50%; bottom:28px; width:min(760px,82%);
+      min-height:154px; transform:translateX(-50%);
+      border:1px solid rgba(201,218,183,.18); border-radius:7px;
+      background:rgba(8,24,19,.91); padding:14px 16px;
+    }
+    .tablet-heading {
+      display:flex; justify-content:space-between; margin-bottom:10px;
+      color:#ccd7c2; font:9px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+    }
+    .sequence-row { display:flex; justify-content:center; gap:8px; margin-bottom:10px; }
+    .sequence-slot {
+      display:grid; width:54px; height:54px; place-items:center;
+      border:1px solid rgba(201,218,183,.18); border-radius:5px;
+      color:#7f9182; background:rgba(255,255,255,.025); font-size:20px;
+    }
+    .sequence-slot.filled {
+      border-color:rgba(174,239,174,.55); color:#d9edc3;
+      background:rgba(81,137,95,.12);
+    }
+    .element-buttons { display:flex; justify-content:center; gap:7px; }
+    .element-button {
+      min-width:74px; padding:8px 9px;
+      border:1px solid rgba(201,218,183,.18); border-radius:4px;
+      color:#dce5d1; background:rgba(255,255,255,.025); cursor:pointer;
+      font:10px Arial,sans-serif; letter-spacing:.07em; text-transform:uppercase;
+    }
+    .element-button:hover { border-color:#eadb9e; }
+    .element-button.selected { border-color:#a9efad; color:#d8efc2; }
+
+    .stone-panel {
+      position:absolute; z-index:7; right:6%; bottom:0; width:24%; height:92%;
+      border:1px solid rgba(201,218,183,.2); border-left-width:3px;
+      background:linear-gradient(145deg,#4a594f,#26372f);
+      box-shadow:inset 0 0 20px rgba(5,15,12,.48);
+      transition:transform 1.2s cubic-bezier(.2,.75,.25,1),opacity .8s;
+    }
+    .stone-panel::after {
+      content:""; position:absolute; inset:18px; border:1px solid rgba(210,211,178,.12);
+    }
+    .chamber.opened .stone-panel { transform:translateX(92%); opacity:.25; }
+    .hidden-passage {
+      position:absolute; z-index:4; right:5%; bottom:0; width:26%; height:92%;
+      background:radial-gradient(ellipse at 60% 55%,rgba(145,221,151,.22),transparent 45%),
+        linear-gradient(180deg,#10251d,#09130f);
+      opacity:0; transition:opacity 1s .5s;
+    }
+    .chamber.opened .hidden-passage { opacity:1; }
+
+    .completion {
+      position:absolute; z-index:30; left:50%; top:185px; width:min(430px,calc(100% - 40px));
+      padding:18px 22px; border:1px solid rgba(182,238,178,.48); border-radius:5px;
+      background:rgba(14,43,32,.96); text-align:center; opacity:0; pointer-events:none;
+      transform:translate(-50%,8px); transition:.5s;
+    }
+    .chamber.opened .completion { opacity:1; pointer-events:auto; transform:translate(-50%,0); }
+    .completion strong { display:block; color:#d3f1b7; font-size:20px; font-weight:400; }
+    .completion span { color:var(--muted); font-size:12px; }
+    .completion button {
+      margin-top:11px; padding:8px 12px;
+      border:1px solid rgba(178,238,174,.55); border-radius:3px;
+      color:#dff2c9; background:rgba(116,181,119,.12); cursor:pointer;
+      font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+    }
+    .inscription-feedback {
+      position:absolute; z-index:18; left:50%; bottom:190px; width:min(520px,70%);
+      margin:0; transform:translateX(-50%); text-align:center;
+      color:#d9d3a9; font-size:13px; font-style:italic;
     }
 
     @media(max-width:720px){
       main{width:calc(100% - 24px);padding-top:32px}.chapter{max-width:150px;text-align:right}
-      .gallery{min-height:690px}.wall-lock{width:96px;height:72px}.wall-lock.left{left:2%}
-      .wall-lock.right{right:2%}.wall-lock.center{top:72px}.wall-lock .lock-name{margin-top:17px;font-size:14px}
-      .prism-stage{width:94%;top:188px}.spectrum{left:11%;right:11%}.tablet{bottom:28px;width:92%}
-      .pattern-list{gap:4px}.pattern{padding:6px}.inscription{bottom:128px;width:88%}
-      .polarity-row{bottom:242px}.wall-lock.center{z-index:7}.completion{top:174px}
+      .chamber{min-height:700px}.stone-wall{top:82px;width:92%;height:250px}
+      .spectroscope{bottom:292px}.dispersion-bar{bottom:264px;width:240px}
+      .tablet{bottom:28px;width:92%;min-height:190px}.element-buttons{flex-wrap:wrap}
+      .element-button{min-width:64px}.wall-symbol{width:58px;height:58px;font-size:30px}
+      .wall-symbols{gap:8px}.inscription-feedback{bottom:230px;width:88%}.completion{top:174px}
+      .stone-panel{width:35%}.hidden-passage{width:37%}.reset{right:12px}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
@@ -220,75 +219,60 @@
   <div class="scene">
     <header class="topbar">
       <div class="brand">The Imperial Garden</div>
-      <div class="chapter">Light gallery · Chapter VI</div>
+      <div class="chapter">Spectral inscription · Chapter VII</div>
     </header>
     <main>
-      <p class="eyebrow">The magnificent prism gallery</p>
-      <h1>Illuminate the imperial pathway.</h1>
-      <p class="intro">Three prisms divide the gallery light into separate spectra. Record each absorption pattern, match its elemental lock, and bind the corresponding polarity blocks.</p>
+      <p class="eyebrow">The unseen wall</p>
+      <h1>Reveal the ancient inscription.</h1>
+      <p class="intro">Dispersed light exposes four spectral symbols across an apparently empty stone wall. Examine their absorption lines and enter the hidden elemental sequence.</p>
 
-      <section class="gallery" id="gallery" aria-label="Imperial light gallery">
-        <div class="gallery-heading">
-          <span>Jade tablet records</span><span class="progress" id="progress" aria-live="polite">0 / 3 patterns</span>
+      <section class="chamber" id="chamber" aria-label="Invisible inscription chamber">
+        <div class="chamber-heading">
+          <span>Jade spectroscope · Sequence lock</span><span class="state" id="state" aria-live="polite">Hidden</span>
         </div>
-        <button class="reset" id="reset" type="button">Reset gallery</button>
+        <button class="reset" id="reset" type="button">Reset inscription</button>
 
-        <div class="wall-lock left" data-lock="rubidium">
-          <span class="lock-name">Rb</span><span class="lock-status">Rubidium lock</span>
-        </div>
-        <div class="wall-lock center" data-lock="calcium">
-          <span class="lock-name">Ca</span><span class="lock-status">Calcium lock</span>
-        </div>
-        <div class="wall-lock right" data-lock="silver">
-          <span class="lock-name">Ag</span><span class="lock-status">Silver lock</span>
-        </div>
-
-        <div class="prism-stage" aria-label="Multiple spectral prisms">
-          <div class="beam-in"></div>
-          <div class="prism red"></div>
-          <div class="prism green"></div>
-          <div class="prism blue"></div>
-          <div class="spectrum red-spectrum"><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band-line" style="left:18%"></i><i class="band-line" style="left:71%"></i></div>
-          <div class="spectrum green-spectrum"><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band-line" style="left:28%"></i><i class="band-line" style="left:54%"></i><i class="band-line" style="left:82%"></i></div>
-          <div class="spectrum blue-spectrum"><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band"></i><i class="band-line" style="left:12%"></i><i class="band-line" style="left:43%"></i><i class="band-line" style="left:66%"></i></div>
+        <div class="hidden-passage"></div>
+        <div class="stone-panel"></div>
+        <div class="stone-wall">
+          <div class="spectral-beam"></div>
+          <div class="wall-symbols" aria-label="Invisible spectral symbols">
+            <span class="wall-symbol" data-element="sodium">Na</span>
+            <span class="wall-symbol" data-element="helium">He</span>
+            <span class="wall-symbol" data-element="emerald">Em</span>
+            <span class="wall-symbol" data-element="cobalt">Co</span>
+          </div>
         </div>
 
-        <div class="pathway"></div>
-        <svg class="connection-layer" id="connection-layer" aria-hidden="true"></svg>
-
-        <div class="polarity-row" aria-label="Gallery polarity blocks">
-          <button class="polarity-block" type="button" data-id="ruby" data-polarity="positive" data-element="rubidium"><span class="charge">+</span><span class="element">Ruby</span></button>
-          <button class="polarity-block" type="button" data-id="rose" data-polarity="negative" data-element="rubidium"><span class="charge">−</span><span class="element">Rose</span></button>
-          <button class="polarity-block" type="button" data-id="calx" data-polarity="positive" data-element="calcium"><span class="charge">+</span><span class="element">Calx</span></button>
-          <button class="polarity-block" type="button" data-id="lime" data-polarity="negative" data-element="calcium"><span class="charge">−</span><span class="element">Lime</span></button>
-          <button class="polarity-block" type="button" data-id="argent" data-polarity="positive" data-element="silver"><span class="charge">+</span><span class="element">Argent</span></button>
-          <button class="polarity-block" type="button" data-id="mist" data-polarity="negative" data-element="silver"><span class="charge">−</span><span class="element">Mist</span></button>
+        <div class="spectroscope" aria-label="Jade spectroscope examining the inscription"></div>
+        <div class="dispersion-bar" aria-label="Dispersed light absorption pattern">
+          <i style="left:16%"></i><i style="left:32%"></i><i style="left:48%"></i><i style="left:67%"></i><i style="left:84%"></i>
         </div>
 
-        <p class="inscription" id="inscription" aria-live="polite">The jade tablet waits. Choose a polarity block, then identify the matching wall lock and connect its opposite.</p>
+        <p class="inscription-feedback" id="feedback" aria-live="polite">Disperse light across the wall to reveal the spectral symbols.</p>
 
         <div class="tablet">
-          <div class="tablet-heading"><span>Recorded spectral patterns</span><span id="record-count">0 / 3 recorded</span></div>
-          <div class="pattern-list">
-            <button class="pattern" type="button" data-pattern="rubidium" aria-label="Record and identify Rubidium pattern">
-              <span class="pattern-name">Pattern I · Ruby red</span>
-              <span class="mini-spectrum"><i style="left:18%"></i><i style="left:71%"></i></span>
-            </button>
-            <button class="pattern" type="button" data-pattern="calcium" aria-label="Record and identify Calcium pattern">
-              <span class="pattern-name">Pattern II · Jade green</span>
-              <span class="mini-spectrum"><i style="left:28%"></i><i style="left:54%"></i><i style="left:82%"></i></span>
-            </button>
-            <button class="pattern" type="button" data-pattern="silver" aria-label="Record and identify Silver pattern">
-              <span class="pattern-name">Pattern III · Azure blue</span>
-              <span class="mini-spectrum"><i style="left:12%"></i><i style="left:43%"></i><i style="left:66%"></i></span>
-            </button>
+          <div class="tablet-heading">
+            <span>Jade tablet · Hidden sequence</span><span id="tablet-count">0 / 4 entered</span>
+          </div>
+          <div class="sequence-row" id="sequence-row" aria-label="Entered elemental sequence">
+            <span class="sequence-slot" data-slot="0">·</span>
+            <span class="sequence-slot" data-slot="1">·</span>
+            <span class="sequence-slot" data-slot="2">·</span>
+            <span class="sequence-slot" data-slot="3">·</span>
+          </div>
+          <div class="element-buttons" aria-label="Elemental sequence controls">
+            <button class="element-button" type="button" data-enter="sodium">Na · Sodium</button>
+            <button class="element-button" type="button" data-enter="helium">He · Helium</button>
+            <button class="element-button" type="button" data-enter="emerald">Em · Emerald</button>
+            <button class="element-button" type="button" data-enter="cobalt">Co · Cobalt</button>
           </div>
         </div>
 
         <div class="completion" role="status">
-          <strong>Imperial Light Gallery Accessible</strong>
-          <span>All elemental locks respond. The central pathway is fully illuminated.</span>
-          <button id="continue" type="button">Enter the gallery</button>
+          <strong>Concealed passage revealed</strong>
+          <span>The spectral chamber has opened beyond the stone panel.</span>
+          <button id="enter" type="button">Enter the spectral chamber</button>
         </div>
       </section>
     </main>
@@ -296,93 +280,77 @@
 
   <script>
     (() => {
-      const gallery=document.getElementById("gallery");
-      const progress=document.getElementById("progress");
-      const recordCount=document.getElementById("record-count");
-      const inscription=document.getElementById("inscription");
-      const layer=document.getElementById("connection-layer");
-      const patterns=Array.from(document.querySelectorAll(".pattern"));
-      const blocks=Array.from(document.querySelectorAll(".polarity-block"));
+      const chamber=document.getElementById("chamber");
+      const state=document.getElementById("state");
+      const feedback=document.getElementById("feedback");
+      const count=document.getElementById("tablet-count");
+      const slots=Array.from(document.querySelectorAll(".sequence-slot"));
+      const buttons=Array.from(document.querySelectorAll(".element-button"));
       const reset=document.getElementById("reset");
-      const continueButton=document.getElementById("continue");
-      let selected=null;
-      let recorded=new Set();
-      let connected=new Set();
+      const enter=document.getElementById("enter");
+      let revealed=false;
+      let sequence=[];
+      const answer=["sodium","helium","emerald","cobalt"];
+      const symbols={sodium:"Na",helium:"He",emerald:"Em",cobalt:"Co"};
 
-      function center(element){
-        const a=gallery.getBoundingClientRect(),b=element.getBoundingClientRect();
-        return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2};
-      }
-      function draw(first,second,failed=false){
-        const from=center(first),to=center(second);
-        const path=document.createElementNS("http://www.w3.org/2000/svg","path");
-        path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-70}, ${to.x} ${from.y-70}, ${to.x} ${to.y}`);
-        path.setAttribute("class",failed?"gallery-line failed":"gallery-line");
-        layer.appendChild(path);
-      }
-      function clearSelected(){if(selected)selected.classList.remove("selected");selected=null}
-
-      patterns.forEach((pattern)=>{
-        pattern.addEventListener("click",()=>{
-          if(recorded.has(pattern.dataset.pattern)){inscription.textContent=`${pattern.dataset.pattern} is already recorded in the jade tablet.`;return}
-          recorded.add(pattern.dataset.pattern);
-          pattern.classList.add("active");
-          recordCount.textContent=`${recorded.size} / 3 recorded`;
-          progress.textContent=`${connected.size} / 3 patterns`;
-          inscription.textContent=`${pattern.querySelector(".pattern-name").textContent} recorded in the jade tablet.`;
+      function render(){
+        slots.forEach((slot,index)=>{
+          slot.textContent=index<sequence.length?symbols[sequence[index]]:"·";
+          slot.classList.toggle("filled",index<sequence.length);
         });
+        count.textContent=`${sequence.length} / 4 entered`;
+      }
+
+      const spectroscope=document.querySelector(".spectroscope");
+      spectroscope.addEventListener("click",()=>{
+        if(!revealed){
+          revealed=true;
+          chamber.classList.add("dispersed");
+          state.textContent="Revealed";
+          feedback.textContent="The wall resolves: Na, He, Em, Co. The absorption sequence follows left to right.";
+        }
       });
 
-      blocks.forEach((block)=>{
-        block.addEventListener("click",()=>{
-          if(gallery.classList.contains("complete")) return;
-          if(!selected){
-            selected=block;block.classList.add("selected");
-            inscription.textContent=`${block.querySelector(".element").textContent} carries ${block.dataset.polarity} polarity.`;
+      buttons.forEach((button)=>{
+        button.addEventListener("click",()=>{
+          if(!revealed){
+            feedback.textContent="Disperse light with the jade spectroscope before entering the sequence.";
             return;
           }
-          if(selected===block){clearSelected();inscription.textContent="The polarity selection was cancelled.";return}
+          if(chamber.classList.contains("opened")) return;
+          if(sequence.length>=4) sequence=[];
+          sequence.push(button.dataset.enter);
+          render();
+          button.classList.add("selected");
+          setTimeout(()=>button.classList.remove("selected"),300);
 
-          const valid=selected.dataset.polarity!==block.dataset.polarity &&
-            selected.dataset.element===block.dataset.element &&
-            recorded.has(block.dataset.element);
-
-          if(!valid){
-            draw(selected,block,true);
-            selected.classList.add("failed");block.classList.add("failed");
-            const first=selected;
-            setTimeout(()=>{first.classList.remove("failed");block.classList.remove("failed")},420);
-            clearSelected();
-            inscription.textContent="The mechanism rejects the connection. Record the matching pattern and pair opposite polarities.";
-            return;
+          if(sequence.length===4){
+            if(sequence.every((value,index)=>value===answer[index])){
+              state.textContent="Sequence accepted";
+              feedback.textContent="The sequence is complete. The stone mechanism releases.";
+              chamber.classList.add("opened");
+            }else{
+              state.textContent="Sequence rejected";
+              feedback.textContent="The absorption pattern is not matched. Reset the tablet and follow Na, He, Em, Co.";
+              sequence=[];
+              setTimeout(render,650);
+            }
+          }else{
+            feedback.textContent=`${sequence.length} of 4 elemental symbols entered. Continue the revealed sequence.`;
           }
-
-          draw(selected,block);
-          selected.classList.remove("selected");selected.classList.add("connected");
-          block.classList.add("connected");clearSelected();
-          const element=block.dataset.element;
-          connected.add(element);
-          document.querySelector(`[data-lock="${element}"]`).classList.add("active");
-          progress.textContent=`${connected.size} / 3 patterns`;
-          inscription.textContent=connected.size===3
-            ? "All three locks respond. The imperial light gallery is accessible."
-            : `${element} lock activated. ${3-connected.size} elemental lock${3-connected.size===1?"":"s"} remain.`;
-          if(connected.size===3)gallery.classList.add("complete");
         });
       });
 
       reset.addEventListener("click",()=>{
-        clearSelected();recorded=new Set();connected=new Set();
-        gallery.classList.remove("complete");layer.replaceChildren();
-        progress.textContent="0 / 3 patterns";recordCount.textContent="0 / 3 recorded";
-        inscription.textContent="The gallery dims. Examine and record the spectral patterns again.";
-        patterns.forEach((pattern)=>pattern.classList.remove("active"));
-        blocks.forEach((block)=>block.classList.remove("selected","connected","failed"));
-        document.querySelectorAll(".wall-lock").forEach((lock)=>lock.classList.remove("active"));
+        revealed=false;sequence=[];
+        chamber.classList.remove("dispersed","opened");
+        state.textContent="Hidden";count.textContent="0 / 4 entered";
+        feedback.textContent="Disperse light across the wall to reveal the spectral symbols.";
+        render();
       });
 
-      continueButton.addEventListener("click",()=>{
-        inscription.textContent="The central pathway is open. The Imperial Light Gallery has been entered.";
+      enter.addEventListener("click",()=>{
+        feedback.textContent="You enter the newly discovered spectral chamber. The investigation continues.";
       });
     })();
   </script>
