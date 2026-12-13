@@ -3,387 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#241713">
-  <title>The Red Spectrum Chamber</title>
+  <meta name="theme-color" content="#10241d">
+  <title>The Restored Counterweight Assembly</title>
   <style>
-    :root {
-      color-scheme:dark; --ink:#f3eddf; --muted:#b4aa9e; --gold:#e7c982;
-      --red:#e56f61; --line:rgba(238,198,168,.14);
-    }
+    :root{color-scheme:dark;--ink:#edf3df;--muted:#abbba9;--gold:#e6cb86;--jade:#91d6a3;--line:rgba(201,218,183,.15)}
     *{box-sizing:border-box}
-    body{
-      margin:0;min-height:100vh;color:var(--ink);
-      background:radial-gradient(circle at 50% 14%,rgba(229,111,97,.22),transparent 22rem),
-        linear-gradient(180deg,#4a302a 0%,#30211d 58%,#18130f 100%);
-      font:15px/1.5 Georgia,"Times New Roman",serif;
-    }
+    body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 50% 16%,rgba(224,201,127,.17),transparent 22rem),linear-gradient(180deg,#29483e 0%,#1a3229 62%,#10231d 100%);font:15px/1.5 Georgia,"Times New Roman",serif}
     button{font:inherit}
-    .scene{min-height:100vh;position:relative;overflow:hidden}
-    .scene::before{
-      content:"";position:absolute;inset:52% -10% -20%;
-      background:repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(199,144,124,.07) 5.7%,transparent 6%);
-      transform:perspective(280px) rotateX(42deg);transform-origin:bottom;
-    }
-    .topbar{
-      position:relative;z-index:30;display:flex;justify-content:space-between;align-items:center;
-      padding:20px clamp(20px,5vw,72px);border-bottom:1px solid rgba(238,226,208,.12);
-      background:rgba(24,17,15,.45);backdrop-filter:blur(8px);
-    }
-    .brand,.chapter{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-    .brand{color:#eadbc0}.chapter{color:var(--muted)}
-    main{position:relative;z-index:2;width:min(1120px,calc(100% - 40px));margin:auto;padding:42px 0 40px}
-    .eyebrow{margin:0 0 8px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-    h1{margin:0;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.02}
-    .intro{max-width:700px;margin:14px 0 24px;color:#d0c2b5;font-size:16px}
-
-    .chamber{
-      position:relative;min-height:620px;overflow:hidden;
-      border:1px solid var(--line);border-radius:8px;
-      background:
-        radial-gradient(ellipse at 50% 52%,rgba(229,111,97,.13),transparent 38%),
-        linear-gradient(180deg,rgba(63,39,33,.96),rgba(25,18,16,.97));
-      box-shadow:0 28px 90px rgba(0,0,0,.25);
-    }
-    .chamber-heading{
-      position:absolute;z-index:30;top:16px;right:22px;left:22px;
-      display:flex;justify-content:space-between;color:var(--muted);
-      font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase
-    }
-    .state{color:var(--gold)}
-    .reset{
-      position:absolute;z-index:35;right:22px;top:43px;padding:7px 10px;
-      border:1px solid rgba(231,201,130,.25);border-radius:3px;color:#d1c2ad;
-      background:rgba(255,255,255,.03);cursor:pointer;font:9px Arial,sans-serif;letter-spacing:.1em
-    }
-
-    .red-beam{
-      position:absolute;z-index:3;left:-8%;top:194px;width:48%;height:18px;
-      background:linear-gradient(90deg,transparent,rgba(255,160,142,.12),#f18a78);
-      filter:drop-shadow(0 0 13px rgba(229,111,97,.75));transform:rotate(3deg);transform-origin:right
-    }
-    .prism{
-      position:absolute;z-index:8;left:50%;top:132px;width:150px;height:174px;
-      transform:translateX(-50%);
-      background:linear-gradient(135deg,rgba(255,184,166,.32),rgba(176,73,64,.48) 54%,rgba(91,35,31,.88));
-      clip-path:polygon(50% 0,100% 82%,88% 100%,12% 100%,0 82%);
-      border:2px solid rgba(238,157,140,.62);
-      filter:drop-shadow(0 0 18px rgba(229,111,97,.48));
-    }
-    .prism::after{
-      content:"";position:absolute;inset:24px 30px 20px;
-      border-left:1px solid rgba(255,205,184,.28);border-right:1px solid rgba(255,205,184,.16)
-    }
-    .fan{
-      position:absolute;z-index:4;left:50%;top:202px;width:44%;height:210px
-    }
-    .ray{
-      position:absolute;left:0;width:100%;height:4px;border-radius:4px;
-      transform-origin:left center;opacity:.82;filter:drop-shadow(0 0 5px currentColor)
-    }
-    .ray.violet{top:10px;color:#a775ff;background:currentColor;transform:rotate(-18deg)}
-    .ray.blue{top:38px;color:#668dff;background:currentColor;transform:rotate(-10deg)}
-    .ray.cyan{top:66px;color:#63d8df;background:currentColor;transform:rotate(-3deg)}
-    .ray.green{top:94px;color:#84e98e;background:currentColor;transform:rotate(4deg)}
-    .ray.yellow{top:122px;color:#f0df6e;background:currentColor;transform:rotate(12deg)}
-    .ray.orange{top:150px;color:#f69b52;background:currentColor;transform:rotate(19deg)}
-    .ray.red{top:178px;color:#eb6680;background:currentColor;transform:rotate(26deg)}
-
-    .lock{
-      position:absolute;z-index:12;right:5%;top:82px;width:118px;height:118px;
-      border:1px solid rgba(231,201,130,.34);border-radius:50%;
-      background:radial-gradient(circle,rgba(118,68,57,.38),rgba(51,39,33,.92));
-      box-shadow:inset 0 0 18px rgba(5,12,9,.64),0 10px 20px rgba(0,0,0,.28);
-      display:grid;place-items:center;text-align:center;transition:.6s
-    }
-    .lock strong{display:block;font-size:22px;font-weight:400}
-    .lock span{display:block;color:#ac9f91;font:8px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-    .lock.open{
-      border-color:#ef8b78;box-shadow:0 0 30px rgba(229,111,97,.78),inset 0 0 22px rgba(229,111,97,.22)
-    }
-    .lock.open span{color:#f1c2a9}
-
-    .tablet{
-      position:absolute;z-index:14;left:50%;bottom:34px;width:min(760px,82%);
-      transform:translateX(-50%);border:1px solid rgba(231,201,130,.16);border-radius:7px;
-      background:rgba(28,20,17,.91);padding:13px 16px
-    }
-    .tablet-heading{
-      display:flex;justify-content:space-between;margin-bottom:9px;
-      color:#d9caba;font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase
-    }
-    .reference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .reference{
-      min-height:64px;border:1px solid rgba(231,201,130,.12);border-radius:5px;
-      color:#e6d9c7;background:rgba(255,255,255,.025);cursor:pointer;padding:8px
-    }
-    .reference:hover{border-color:#e7c982}
-    .reference.correct{border-color:#ef8b78;background:rgba(183,91,73,.16)}
-    .reference.incorrect{border-color:#a46a5f}
-    .reference:disabled{cursor:default;opacity:.55}
-    .reference-name{display:block;margin-bottom:6px;font-size:12px}
-    .mini-spectrum{position:relative;height:9px;border-radius:3px;background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680)}
-    .mini-spectrum i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#15110f}
-
-    .reading{
-      position:absolute;z-index:12;left:50%;bottom:210px;width:min(620px,72%);
-      transform:translateX(-50%);border:1px solid rgba(231,201,130,.16);border-radius:6px;
-      background:rgba(28,20,17,.88);padding:10px 12px
-    }
-    .reading-heading{
-      display:flex;justify-content:space-between;margin-bottom:7px;
-      color:#d9caba;font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase
-    }
-    .spectrum-bar{
-      position:relative;height:14px;border-radius:3px;
-      background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680)
-    }
-    .absorption{
-      position:absolute;z-index:2;top:-4px;bottom:-4px;width:3px;
-      background:#15110f;box-shadow:0 0 3px #15110f
-    }
-    .absorption.active{background:#f3b09e;box-shadow:0 0 8px 2px rgba(239,139,120,.75)}
-
-    .jade-pair{
-      position:absolute;z-index:16;left:28px;bottom:34px;display:flex;gap:10px
-    }
-    .jade-block{
-      position:relative;width:82px;height:82px;border:1px solid rgba(195,218,176,.38);
-      border-radius:38% 38% 22% 22%;color:#eef3d7;
-      background:linear-gradient(145deg,#6e5b55,#4c3934 62%,#322520);
-      box-shadow:inset 0 0 16px rgba(8,30,22,.62),0 8px 14px rgba(0,0,0,.28);
-      cursor:pointer;transition:.25s
-    }
-    .jade-block:hover{transform:translateY(-4px);border-color:#eadb9e}
-    .jade-block.selected{border-color:#f1df9f;box-shadow:0 0 18px rgba(232,207,127,.5)}
-    .jade-block.connected{border-color:#ef8b78;box-shadow:0 0 20px rgba(229,111,97,.72);cursor:default}
-    .jade-block.failed{border-color:#df8069;animation:shake .32s ease-in-out 1}
-    .charge{
-      position:absolute;top:-7px;right:-5px;display:grid;width:24px;height:24px;place-items:center;
-      border:1px solid rgba(234,219,158,.45);border-radius:50%;background:#4a3029;
-      color:#f1df9f;font:15px Arial,sans-serif
-    }
-    .element-name{display:block;margin-top:20px;font-size:12px}
-    @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-
-    .connection-layer{position:absolute;z-index:12;inset:0;width:100%;height:100%;pointer-events:none}
-    .red-line{
-      fill:none;stroke:#ef8b78;stroke-width:6;stroke-linecap:round;
-      filter:drop-shadow(0 0 10px rgba(229,111,97,.95));
-      stroke-dasharray:700;stroke-dashoffset:700;animation:draw .8s ease-out forwards
-    }
-    .red-line.failed{stroke:#df8069}
-    @keyframes draw{to{stroke-dashoffset:0}}
-
-    .feedback{
-      position:absolute;z-index:22;left:50%;top:66px;width:min(560px,70%);
-      margin:0;transform:translateX(-50%);text-align:center;
-      color:#e3d3bf;font-size:13px;font-style:italic
-    }
-    .completion{
-      position:absolute;z-index:40;left:50%;top:170px;width:min(430px,calc(100% - 40px));
-      padding:18px 22px;border:1px solid rgba(239,139,120,.52);border-radius:5px;
-      background:rgba(48,28,23,.96);text-align:center;opacity:0;pointer-events:none;
-      transform:translate(-50%,8px);transition:.5s
-    }
-    .chamber.complete .completion{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-    .completion strong{display:block;color:#f1c2a9;font-size:20px;font-weight:400}
-    .completion span{color:var(--muted);font-size:12px}
-    .completion button{
-      margin-top:11px;padding:8px 12px;border:1px solid rgba(239,139,120,.55);border-radius:3px;
-      color:#f3c9b5;background:rgba(229,111,97,.12);cursor:pointer;
-      font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
-    }
-
-    @media(max-width:720px){
-      main{width:calc(100% - 24px);padding-top:32px}.chapter{max-width:150px;text-align:right}
-      .chamber{min-height:720px}.prism{top:150px;width:126px;height:150px}.lock{right:3%;top:92px;width:86px;height:86px}
-      .fan{top:220px}.reading{bottom:244px;width:92%}.tablet{bottom:28px;width:92%}
-      .reference-grid{gap:4px}.reference{padding:6px}.jade-pair{left:50%;bottom:196px;transform:translateX(-50%)}
-      .feedback{top:68px;width:88%}.completion{top:150px}.reset{right:12px}
-    }
+    .scene{min-height:100vh;position:relative;overflow:hidden}.topbar{position:relative;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,72px);border-bottom:1px solid rgba(226,232,210,.12);background:rgba(10,25,20,.38)}
+    .brand,.chapter{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.brand{color:#e8dfc2}.chapter{color:var(--muted)}
+    main{position:relative;z-index:2;width:min(1120px,calc(100% - 40px));margin:auto;padding:42px 0 40px}.eyebrow{margin:0 0 8px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}h1{margin:0;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.02}.intro{max-width:700px;margin:14px 0 24px;color:#c4d0bf;font-size:16px}
+    .platform{position:relative;min-height:620px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 50% 70%,rgba(126,177,130,.14),transparent 42%),linear-gradient(180deg,rgba(20,42,35,.94),rgba(11,27,22,.97));box-shadow:0 28px 90px rgba(0,0,0,.25)}
+    .platform-heading{position:absolute;z-index:30;top:16px;right:22px;left:22px;display:flex;justify-content:space-between;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.state{color:var(--gold)}
+    .reset{position:absolute;z-index:35;right:22px;top:43px;padding:7px 10px;border:1px solid rgba(201,218,183,.25);border-radius:3px;color:#c6d0bd;background:rgba(255,255,255,.03);cursor:pointer;font:9px Arial,sans-serif;letter-spacing:.1em}
+    .counterweight{position:absolute;z-index:5;top:125px;width:118px;height:155px;border:1px solid rgba(201,218,183,.28);border-radius:8px 8px 14px 14px;background:linear-gradient(135deg,#747966,#414a40 58%,#30382f);box-shadow:inset 0 0 20px rgba(12,20,16,.55),0 12px 24px rgba(0,0,0,.32);transition:.7s ease}.counterweight.left{left:8%;transform:rotate(-5deg)}.counterweight.center{left:50%;width:92px;height:122px;transform:translateX(-50%) translateY(25px)}.counterweight.right{right:8%;transform:rotate(5deg)}
+    .crack{position:absolute;width:2px;height:68%;top:13%;left:50%;background:#252a24;clip-path:polygon(0 0,100% 8%,55% 25%,100% 48%,42% 68%,82% 100%,0 94%,35% 65%,0 44%,30% 22%);opacity:.95;transition:.5s}.counterweight.left .crack{transform:rotate(18deg)}.counterweight.right .crack{transform:rotate(-16deg)}
+    .counterweight.repaired{border-color:rgba(169,239,173,.62);box-shadow:0 0 20px rgba(128,218,143,.32),inset 0 0 20px rgba(12,20,16,.35)}.counterweight.repaired .crack{opacity:.12;transform:rotate(0) scaleY(.35)}.counterweight.left.repaired{left:12%;transform:rotate(-1deg)}.counterweight.right.repaired{right:12%;transform:rotate(1deg)}
+    .support{position:absolute;z-index:4;bottom:118px;width:12px;height:82px;background:linear-gradient(90deg,#747c69,#30392f);transform-origin:bottom;transition:.7s}.support.left{left:20%;transform:rotate(-5deg)}.support.center{left:50%;height:64px;transform:translateX(-50%) rotate(6deg)}.support.right{right:20%;transform:rotate(5deg)}.platform.stable .support{transform:rotate(0)}.platform.stable .support.center{transform:translateX(-50%) rotate(0)}
+    .platform-base{position:absolute;z-index:3;left:11%;right:11%;bottom:52px;height:86px;border:1px solid rgba(201,218,183,.22);border-radius:50% 50% 8px 8px;background:linear-gradient(150deg,#3d5548,#1c3328);box-shadow:0 18px 30px rgba(0,0,0,.38)}
+    .spectroscope{position:absolute;z-index:10;left:50%;top:92px;width:150px;height:150px;transform:translateX(-50%);border:1px solid rgba(211,220,171,.45);border-radius:50%;background:radial-gradient(circle,rgba(223,238,177,.12),rgba(45,91,68,.5) 58%,rgba(17,38,31,.92));box-shadow:0 0 24px rgba(163,210,143,.12),inset 0 0 20px rgba(5,20,14,.72);animation:unsteady 1s ease-in-out infinite}.spectroscope::before{content:"";position:absolute;inset:22px;border:1px solid rgba(227,217,174,.28);border-radius:50%}.spectroscope::after{content:"";position:absolute;width:18px;height:18px;left:50%;top:50%;border:1px solid #e1d48f;border-radius:50%;transform:translate(-50%,-50%)}.platform.stable .spectroscope{animation:none;border-color:#afe3a7;box-shadow:0 0 28px rgba(139,226,148,.48)}@keyframes unsteady{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(3deg) translateY(3px)}}
+    .spectrum{position:absolute;z-index:11;left:50%;bottom:158px;width:220px;height:18px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(90deg,#a775ff,#668dff,#63d8df,#84e98e,#f0df6e,#f69b52,#eb6680);clip-path:polygon(0 35%,100% 0,100% 100%,0 67%);filter:saturate(.45);opacity:.58;animation:spectrumDistort .38s steps(2) infinite}.spectrum::before,.spectrum::after{content:"";position:absolute;top:-5px;bottom:-5px;width:3px;background:#101513}.spectrum::before{left:28%}.spectrum::after{left:69%}.platform.stable .spectrum{filter:none;opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:none}@keyframes spectrumDistort{50%{clip-path:polygon(0 5%,100% 46%,100% 55%,0 95%);transform:translateX(-50%) scaleY(.7)}}
+    .jade-row{position:absolute;z-index:16;left:50%;bottom:28px;width:min(620px,80%);transform:translateX(-50%);display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.jade-block{position:relative;height:74px;border:1px solid rgba(195,218,176,.38);border-radius:12px 12px 20px 20px;color:#eef3d7;background:linear-gradient(145deg,#47795e,#275542 62%,#1b3c31);box-shadow:inset 0 0 16px rgba(8,30,22,.62),0 8px 14px rgba(0,0,0,.28);cursor:pointer;transition:.25s}.jade-block:hover{transform:translateY(-4px);border-color:#eadb9e}.jade-block.selected{border-color:#f1df9f;box-shadow:0 0 18px rgba(232,207,127,.5)}.jade-block.connected{border-color:#a9efad;box-shadow:0 0 20px rgba(127,239,150,.68);cursor:default}.jade-block.failed{border-color:#df8069;animation:shake .32s ease-in-out 1}.polarity{position:absolute;top:-8px;right:-5px;display:grid;width:24px;height:24px;place-items:center;border:1px solid rgba(234,219,158,.45);border-radius:50%;background:#16372d;color:#f1df9f;font:15px Arial,sans-serif}.element{display:block;margin-top:29px;font-size:12px}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    .connection-layer{position:absolute;z-index:12;inset:0;width:100%;height:100%;pointer-events:none}.connection{fill:none;stroke:rgba(157,235,169,.9);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(127,239,150,.9));stroke-dasharray:600;stroke-dashoffset:600;animation:draw .7s ease-out forwards}.connection.failed{stroke:rgba(222,128,105,.85)}@keyframes draw{to{stroke-dashoffset:0}}
+    .feedback{position:absolute;z-index:20;left:50%;bottom:112px;width:min(560px,calc(100% - 40px));min-height:44px;margin:0;transform:translateX(-50%);text-align:center;color:#d9d3a9;font-size:13px;font-style:italic}
+    .calibration-tablet{position:absolute;z-index:25;left:50%;top:54px;width:min(420px,calc(100% - 40px));padding:16px 20px;border:1px solid rgba(182,238,178,.48);border-radius:5px;background:rgba(14,43,32,.96);text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,-8px);transition:.5s}.platform.stable .calibration-tablet{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.calibration-tablet strong{display:block;color:#d3f1bb;font-size:19px;font-weight:400}.calibration-tablet span{display:block;color:var(--muted);font-size:12px}.calibration-tablet button{margin-top:10px;padding:7px 11px;border:1px solid rgba(178,238,174,.55);border-radius:3px;color:#dff2c9;background:rgba(116,181,119,.12);cursor:pointer;font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    @media(max-width:720px){main{width:calc(100% - 24px);padding-top:32px}.chapter{max-width:150px;text-align:right}.platform{min-height:710px}.counterweight{width:86px;height:125px;top:148px}.counterweight.center{width:72px;height:96px}.jade-row{width:94%;grid-template-columns:repeat(3,1fr);bottom:18px}.jade-block{height:68px}.feedback{bottom:178px}.spectrum{bottom:226px;width:180px}.reset{top:42px;right:12px}.platform-base{bottom:78px}.support{bottom:144px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <div class="scene">
-    <header class="topbar">
-      <div class="brand">The Imperial Garden</div>
-      <div class="chapter">Red spectrum · Chapter X</div>
-    </header>
+    <header class="topbar"><div class="brand">The Imperial Garden</div><div class="chapter">Counterweight restoration · Chapter XI</div></header>
     <main>
-      <p class="eyebrow">The crimson observatory</p>
-      <h1>Identify the red absorption signature.</h1>
-      <p class="intro">A red jade prism disperses incoming light beside an ancient stone lock. Compare the absorption lines with the jade tablet references to identify the required element.</p>
-
-      <section class="chamber" id="chamber" aria-label="Red spectrum chamber">
-        <div class="chamber-heading">
-          <span>Elemental lock · Red prism</span><span class="state" id="state" aria-live="polite">Signature unidentified</span>
-        </div>
-        <button class="reset" id="reset" type="button">Reset chamber</button>
-
-        <div class="red-beam"></div>
-        <div class="prism" aria-label="Large red jade prism"></div>
-        <div class="fan" aria-label="Red spectral bands">
-          <i class="ray violet"></i><i class="ray blue"></i><i class="ray cyan"></i>
-          <i class="ray green"></i><i class="ray yellow"></i><i class="ray orange"></i><i class="ray red"></i>
-        </div>
-
-        <div class="lock" id="lock" aria-label="Ancient stone lock">
-          <div><strong>Rb</strong><span id="lock-status">Locked</span></div>
-        </div>
-
-        <p class="feedback" id="feedback" aria-live="polite">Compare the absorption pattern with the elemental reference symbols.</p>
-
-        <div class="reading">
-          <div class="reading-heading"><span>Red prism reading</span><span>Distinctive absorption lines</span></div>
-          <div class="spectrum-bar">
-            <i class="absorption" style="left:15%"></i>
-            <i class="absorption" style="left:38%"></i>
-            <i class="absorption" style="left:61%" data-signature="rubidium"></i>
-            <i class="absorption" style="left:78%" data-signature="rubidium"></i>
-            <i class="absorption" style="left:92%" data-signature="rubidium"></i>
-          </div>
-        </div>
-
+      <p class="eyebrow">The damaged observatory</p><h1>Restore the counterweight assembly.</h1>
+      <p class="intro">Additional cracks have disrupted the counterweights and optical alignment. Restore three supporting jade connections to clear the spectral bands and rebalance the mechanism.</p>
+      <section class="platform" id="platform" aria-label="Unstable mechanical counterweight assembly">
+        <div class="platform-heading"><span>Assembly calibration</span><span class="state" id="state" aria-live="polite">0 / 3 supports</span></div>
+        <button class="reset" id="reset" type="button">Reset restoration</button>
+        <div class="counterweight left" data-counter="left"><i class="crack"></i></div><div class="counterweight center" data-counter="center"><i class="crack"></i></div><div class="counterweight right" data-counter="right"><i class="crack"></i></div>
+        <div class="support left"></div><div class="support center"></div><div class="support right"></div><div class="platform-base"></div>
+        <div class="spectroscope" aria-label="Unstable spectroscope"></div><div class="spectrum" aria-label="Distorted spectral bands"></div>
         <svg class="connection-layer" id="connection-layer" aria-hidden="true"></svg>
-
-        <div class="jade-pair" aria-label="Red lock polarity blocks">
-          <button class="jade-block" type="button" data-polarity="positive" data-element="rubidium">
-            <span class="charge">+</span><span class="element-name">Ruby</span>
-          </button>
-          <button class="jade-block" type="button" data-polarity="negative" data-element="rubidium">
-            <span class="charge">−</span><span class="element-name">Rose</span>
-          </button>
+        <p class="feedback" id="feedback" aria-live="polite">The spectroscope alignment is unstable. Pair opposite polarities at each cracked support.</p>
+        <div class="jade-row" aria-label="Supporting jade blocks">
+          <button class="jade-block" type="button" data-id="sun" data-polarity="positive" data-counter="left"><span class="polarity">+</span><span class="element">Sun</span></button>
+          <button class="jade-block" type="button" data-id="moon" data-polarity="negative" data-counter="left"><span class="polarity">−</span><span class="element">Moon</span></button>
+          <button class="jade-block" type="button" data-id="root" data-polarity="positive" data-counter="center"><span class="polarity">+</span><span class="element">Root</span></button>
+          <button class="jade-block" type="button" data-id="mist" data-polarity="negative" data-counter="center"><span class="polarity">−</span><span class="element">Mist</span></button>
+          <button class="jade-block" type="button" data-id="stone" data-polarity="positive" data-counter="right"><span class="polarity">+</span><span class="element">Stone</span></button>
+          <button class="jade-block" type="button" data-id="cloud" data-polarity="negative" data-counter="right"><span class="polarity">−</span><span class="element">Cloud</span></button>
         </div>
-
-        <div class="tablet">
-          <div class="tablet-heading"><span>Jade tablet · Elemental references</span><span id="reference-state">Select a signature</span></div>
-          <div class="reference-grid">
-            <button class="reference" type="button" data-element="helium" aria-label="Helium reference">
-              <span class="reference-name">Helium · He</span>
-              <span class="mini-spectrum"><i style="left:9%"></i><i style="left:46%"></i><i style="left:72%"></i></span>
-            </button>
-            <button class="reference" type="button" data-element="rubidium" aria-label="Rubidium reference">
-              <span class="reference-name">Rubidium · Rb</span>
-              <span class="mini-spectrum"><i style="left:61%"></i><i style="left:78%"></i><i style="left:92%"></i></span>
-            </button>
-            <button class="reference" type="button" data-element="silver" aria-label="Silver reference">
-              <span class="reference-name">Silver · Ag</span>
-              <span class="mini-spectrum"><i style="left:12%"></i><i style="left:43%"></i><i style="left:66%"></i></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="completion" role="status">
-          <strong>Red Spectrum Chamber Complete</strong>
-          <span>The stone lock opens with a brilliant crimson glow.</span>
-          <button id="continue" type="button">Pass through the red lock</button>
-        </div>
+        <div class="calibration-tablet" role="status"><strong>✓ Counterweight Calibration Complete</strong><span>The jade tablet confirms stability and accurate dispersion.</span><button id="continue" type="button">Seal the calibration</button></div>
       </section>
     </main>
   </div>
-
   <script>
-    (() => {
-      const chamber=document.getElementById("chamber");
-      const state=document.getElementById("state");
-      const feedback=document.getElementById("feedback");
-      const referenceState=document.getElementById("reference-state");
-      const lock=document.getElementById("lock");
-      const lockStatus=document.getElementById("lock-status");
-      const layer=document.getElementById("connection-layer");
-      const references=Array.from(document.querySelectorAll(".reference"));
-      const blocks=Array.from(document.querySelectorAll(".jade-block"));
-      const reset=document.getElementById("reset");
-      const continueButton=document.getElementById("continue");
-      let identified=false,selected=null;
-
-      function center(element){
-        const a=chamber.getBoundingClientRect(),b=element.getBoundingClientRect();
-        return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2};
-      }
-      function draw(first,second,failed=false){
-        const from=center(first),to=center(second);
-        const path=document.createElementNS("http://www.w3.org/2000/svg","path");
-        path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-60}, ${to.x} ${from.y-60}, ${to.x} ${to.y}`);
-        path.setAttribute("class",failed?"red-line failed":"red-line");
-        layer.appendChild(path);
-      }
-      function clearSelected(){
-        if(selected)selected.classList.remove("selected");
-        selected=null;
-      }
-
-      references.forEach((reference)=>{
-        reference.addEventListener("click",()=>{
-          if(identified||reference.disabled)return;
-          if(reference.dataset.element==="rubidium"){
-            identified=true;
-            reference.classList.add("correct");
-            references.forEach((option)=>option.disabled=true);
-            reference.disabled=false;
-            document.querySelectorAll("[data-signature=rubidium]").forEach((line)=>line.classList.add("active"));
-            state.textContent="Rubidium · Rb";
-            referenceState.textContent="Signature matched";
-            feedback.textContent="Rubidium is identified. Activate Ruby and connect it with the opposite-polarity Rose block.";
-          }else{
-            reference.classList.add("incorrect");
-            reference.disabled=true;
-            feedback.textContent="That reference does not match. Compare the three lines beyond the green band.";
-          }
-        });
-      });
-
-      blocks.forEach((block)=>{
-        block.addEventListener("click",()=>{
-          if(!identified){
-            feedback.textContent="Identify the elemental signature on the jade tablet before activating polarity blocks.";
-            return;
-          }
-          if(chamber.classList.contains("complete"))return;
-          if(!selected){
-            selected=block;block.classList.add("selected");
-            feedback.textContent=`${block.querySelector(".element-name").textContent} carries ${block.dataset.polarity} polarity.`;
-            return;
-          }
-          if(selected===block){clearSelected();feedback.textContent="The polarity selection was cancelled.";return}
-          if(selected.dataset.polarity===block.dataset.polarity){
-            draw(selected,block,true);
-            selected.classList.add("failed");block.classList.add("failed");
-            const first=selected;
-            setTimeout(()=>{first.classList.remove("failed");block.classList.remove("failed")},420);
-            clearSelected();
-            feedback.textContent="Matching polarities do not stabilize the lock. Opposite charges are required.";
-            return;
-          }
-          draw(selected,block);
-          selected.classList.remove("selected");selected.classList.add("connected");
-          block.classList.add("connected");clearSelected();
-          lock.classList.add("open");
-          lockStatus.textContent="Open";
-          state.textContent="Rubidium · Lock open";
-          feedback.textContent="The opposite-polarity pair locks into place. Brilliant red light floods the chamber.";
-          chamber.classList.add("complete");
-        });
-      });
-
-      reset.addEventListener("click",()=>{
-        identified=false;clearSelected();
-        chamber.classList.remove("complete");layer.replaceChildren();
-        state.textContent="Signature unidentified";
-        referenceState.textContent="Select a signature";
-        lock.classList.remove("open");lockStatus.textContent="Locked";
-        feedback.textContent="Compare the absorption pattern with the elemental reference symbols.";
-        document.querySelectorAll("[data-signature=rubidium]").forEach((line)=>line.classList.remove("active"));
-        references.forEach((reference)=>{
-          reference.classList.remove("correct","incorrect");reference.disabled=false;
-        });
-        blocks.forEach((block)=>block.classList.remove("selected","connected","failed"));
-      });
-
-      continueButton.addEventListener("click",()=>{
-        feedback.textContent="The red spectrum chamber is complete. The crimson passage opens.";
-      });
+    (()=>{const platform=document.getElementById("platform"),layer=document.getElementById("connection-layer"),state=document.getElementById("state"),feedback=document.getElementById("feedback"),blocks=Array.from(document.querySelectorAll(".jade-block")),reset=document.getElementById("reset"),continueButton=document.getElementById("continue");let selected=null,repaired=new Set();
+      function center(element){const a=platform.getBoundingClientRect(),b=element.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2}}
+      function draw(first,second,failed=false){const from=center(first),to=center(second),path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-45}, ${to.x} ${from.y-45}, ${to.x} ${to.y}`);path.setAttribute("class",failed?"connection failed":"connection");layer.appendChild(path)}
+      function clearSelected(){if(selected)selected.classList.remove("selected");selected=null}
+      blocks.forEach(block=>block.addEventListener("click",()=>{if(block.classList.contains("connected")||platform.classList.contains("stable"))return;if(!selected){selected=block;block.classList.add("selected");feedback.textContent=`${block.querySelector(".element").textContent} selected. Find the opposite polarity at this support.`;return}if(selected===block){clearSelected();feedback.textContent="The connection was cancelled.";return}const valid=selected.dataset.polarity!==block.dataset.polarity&&selected.dataset.counter===block.dataset.counter;if(!valid){draw(selected,block,true);selected.classList.add("failed");block.classList.add("failed");const first=selected;setTimeout(()=>{first.classList.remove("failed");block.classList.remove("failed")},420);clearSelected();feedback.textContent="The connection rejects the combination. Use opposite polarities on the same cracked support.";return}draw(selected,block);const counter=selected.dataset.counter;selected.classList.remove("selected");selected.classList.add("connected");block.classList.add("connected");repaired.add(counter);document.querySelector(`.counterweight.${counter}`).classList.add("repaired");clearSelected();state.textContent=`${repaired.size} / 3 supports`;feedback.textContent=repaired.size===3?"Every support is balanced. The spectral bands resolve into clear, consistent light.":"A support is repaired. Continue until all three counterweights balance.";if(repaired.size===3)platform.classList.add("stable")}));
+      reset.addEventListener("click",()=>{clearSelected();repaired=new Set();platform.classList.remove("stable");layer.replaceChildren();state.textContent="0 / 3 supports";feedback.textContent="The spectroscope becomes unstable again. Restore the three supports.";blocks.forEach(block=>block.classList.remove("selected","connected","failed"));document.querySelectorAll(".counterweight").forEach(weight=>weight.classList.remove("repaired"))});
+      continueButton.addEventListener("click",()=>{feedback.textContent="Counterweight restoration is sealed. Calibration remains stable."});
     })();
   </script>
 </body>
