@@ -395,6 +395,97 @@
 
     .message.revealed { color: var(--gold); }
 
+    .dispersion {
+      margin-top: 20px;
+      padding: clamp(22px, 4vw, 36px);
+      animation: emerge .6s ease-out both;
+    }
+
+    .dispersion h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 400;
+    }
+
+    .dispersion-intro {
+      max-width: 700px;
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .prism-chamber {
+      overflow: hidden;
+      border: 1px solid rgba(201, 218, 183, .12);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 42% 50%, rgba(114, 170, 142, .12), transparent 48%),
+        rgba(0, 0, 0, .17);
+    }
+
+    .prism-chamber svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 155px;
+    }
+
+    .prism-chamber .spectrum-ray {
+      opacity: 1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-width: 3;
+      filter: drop-shadow(0 0 5px currentColor);
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      animation: reveal-beam 1.15s ease-out forwards;
+    }
+
+    .prism-chamber .incoming {
+      color: #fff3cb;
+      stroke: currentColor;
+      stroke-width: 5;
+      animation-delay: .12s;
+    }
+
+    .prism-chamber .ray-red { color: #f16676; stroke: currentColor; animation-delay: .25s; }
+    .prism-chamber .ray-orange { color: #f69a55; stroke: currentColor; animation-delay: .34s; }
+    .prism-chamber .ray-yellow { color: #f1dc6c; stroke: currentColor; animation-delay: .43s; }
+    .prism-chamber .ray-green { color: #85dc8f; stroke: currentColor; animation-delay: .52s; }
+    .prism-chamber .ray-blue { color: #6fa7ff; stroke: currentColor; animation-delay: .61s; }
+    .prism-chamber .ray-violet { color: #b387ff; stroke: currentColor; animation-delay: .7s; }
+
+    @keyframes reveal-beam {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .prism-chamber .diagram-label {
+      fill: #aab8a7;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.2px;
+    }
+
+    .prism-chamber .band-label {
+      font: 10px Arial, sans-serif;
+      letter-spacing: .4px;
+    }
+
+    .prism-chamber .prism-shape {
+      fill: rgba(99, 164, 123, .2);
+      stroke: #b4e1a3;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 12px rgba(139, 221, 154, .46));
+    }
+
+    .dispersion-inscription {
+      margin: 16px 0 0;
+      padding-left: 14px;
+      border-left: 2px solid rgba(231, 201, 130, .55);
+      color: #dfd6ae;
+      font-size: 14px;
+      font-style: italic;
+    }
+
     .puzzle {
       margin-top: 20px;
       padding: clamp(22px, 4vw, 36px);
@@ -589,6 +680,8 @@
       .beam.prismbeam { left: 33%; }
       .beam.slitbeam { right: 33%; }
       .controls { min-height: 335px; }
+      .prism-chamber svg { min-height: 120px; }
+      .prism-chamber .diagram-label, .prism-chamber .band-label { font-size: 12px; }
       .puzzle-header { flex-direction: column; }
       .element-choices { grid-template-columns: 1fr; }
       .element-choice { display: grid; grid-template-columns: minmax(80px, .7fr) 1fr; align-items: center; gap: 12px; }
@@ -671,6 +764,35 @@
         </aside>
       </section>
 
+      <section class="panel dispersion" id="dispersion" aria-labelledby="dispersion-title" hidden>
+        <p class="eyebrow">The prism chamber</p>
+        <h2 id="dispersion-title">One light, many colors</h2>
+        <p class="dispersion-intro">The jade prism bends each wavelength by a different amount. Follow the separated rays: their positions across the chamber map the visible spectrum.</p>
+        <div class="prism-chamber">
+          <svg viewBox="0 0 720 230" role="img" aria-labelledby="spectrum-title spectrum-description">
+            <title id="spectrum-title">White light separated by a jade prism</title>
+            <desc id="spectrum-description">A white beam enters a triangular prism and separates into red, orange, yellow, green, blue, and violet rays with different wavelengths.</desc>
+            <text class="diagram-label" x="30" y="103">WHITE LIGHT</text>
+            <path class="spectrum-ray incoming" d="M 30 116 H 272" />
+            <polygon class="prism-shape" points="270,42 342,116 270,190" />
+            <text class="diagram-label" x="267" y="216">JADE PRISM</text>
+            <path class="spectrum-ray ray-red" d="M 328 102 L 500 54" />
+            <path class="spectrum-ray ray-orange" d="M 333 108 L 500 82" />
+            <path class="spectrum-ray ray-yellow" d="M 337 113 L 500 108" />
+            <path class="spectrum-ray ray-green" d="M 337 119 L 500 134" />
+            <path class="spectrum-ray ray-blue" d="M 333 124 L 500 160" />
+            <path class="spectrum-ray ray-violet" d="M 328 130 L 500 186" />
+            <text class="band-label" x="520" y="58" fill="#f16676">RED <tspan fill="#aab8a7">620–750 nm</tspan></text>
+            <text class="band-label" x="520" y="86" fill="#f69a55">ORANGE <tspan fill="#aab8a7">590–620 nm</tspan></text>
+            <text class="band-label" x="520" y="112" fill="#f1dc6c">YELLOW <tspan fill="#aab8a7">570–590 nm</tspan></text>
+            <text class="band-label" x="520" y="138" fill="#85dc8f">GREEN <tspan fill="#aab8a7">495–570 nm</tspan></text>
+            <text class="band-label" x="520" y="164" fill="#6fa7ff">BLUE <tspan fill="#aab8a7">450–495 nm</tspan></text>
+            <text class="band-label" x="520" y="190" fill="#b387ff">VIOLET <tspan fill="#aab8a7">380–450 nm</tspan></text>
+          </svg>
+        </div>
+        <p class="dispersion-inscription">“Each element bends no light of its own; its missing colors are its name. Read the dark lines, and know what lies within.”</p>
+      </section>
+
       <section class="panel puzzle" id="puzzle" aria-labelledby="puzzle-title" hidden>
         <div class="puzzle-header">
           <div>
@@ -727,6 +849,7 @@
       const status = document.getElementById("status");
       const inscription = document.getElementById("inscription");
       const message = document.getElementById("message");
+      const dispersion = document.getElementById("dispersion");
       const puzzle = document.getElementById("puzzle");
       const feedback = document.getElementById("element-feedback");
       const buttons = Array.from(document.querySelectorAll("[data-step]"));
@@ -736,7 +859,7 @@
 
       const discoveries = [
         "A thread of sunlight finds its way inside.",
-        "The jade prism divides the beam into hidden colors.",
+        "Red, orange, yellow, green, blue, and violet fan across the chamber. Each element leaves its own signature in the light it absorbs.",
         "The spectrum reveals an inscription: “Where light is made many, the garden remembers.”"
       ];
 
@@ -754,6 +877,11 @@
           message.textContent = step === 3
             ? "The tablet is awake. The sealed gate answers with a low, distant murmur."
             : discoveries[step - 1];
+
+          if (step === 2) {
+            dispersion.hidden = false;
+            dispersion.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
 
           if (step === 3) {
             status.textContent = "Awakened";
