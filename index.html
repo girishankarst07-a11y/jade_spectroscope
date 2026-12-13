@@ -127,6 +127,104 @@
 
     .progress { color: var(--gold); }
 
+    .terrace {
+      position: absolute;
+      z-index: 1;
+      bottom: 76px;
+      width: 21%;
+      height: 72px;
+      border: 1px solid rgba(201, 218, 183, .2);
+      background:
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(201, 218, 183, .08) 35px 37px),
+        linear-gradient(145deg, #365849, #1b3329);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, .32);
+    }
+
+    .terrace.left {
+      left: -3%;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .terrace.right {
+      right: -3%;
+      border-radius: 8px 0 0 8px;
+    }
+
+    .gap {
+      position: absolute;
+      z-index: 1;
+      right: 15%;
+      bottom: 76px;
+      left: 15%;
+      height: 72px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(4, 12, 10, .92), transparent 68%);
+      border-bottom: 1px solid rgba(111, 132, 103, .14);
+    }
+
+    .bridge-segments {
+      position: absolute;
+      z-index: 3;
+      right: 17%;
+      bottom: 99px;
+      left: 17%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .bridge-segment {
+      border: 1px solid rgba(149, 181, 146, .14);
+      border-radius: 3px;
+      background: rgba(31, 57, 45, .72);
+      opacity: .48;
+      transform: scaleX(.12);
+      transition: transform .65s ease, opacity .65s ease, background .65s ease, box-shadow .65s ease;
+    }
+
+    .bridge-segment.active {
+      border-color: rgba(175, 237, 174, .72);
+      background: linear-gradient(180deg, #8fbda0, #3d7254);
+      box-shadow: 0 0 12px rgba(132, 232, 153, .72);
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .garden-gate {
+      position: absolute;
+      z-index: 4;
+      top: 83px;
+      right: 4.5%;
+      width: 58px;
+      height: 72px;
+      border: 2px solid #7f896d;
+      border-bottom: 0;
+      border-radius: 31px 31px 0 0;
+      background: rgba(8, 19, 15, .78);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, .8);
+    }
+
+    .garden-gate::before,
+    .garden-gate::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 72px;
+      background: #8e9676;
+      transition: transform .8s ease;
+    }
+
+    .garden-gate::before { left: -4px; }
+    .garden-gate::after { right: -4px; }
+
+    .chamber.complete .garden-gate {
+      border-color: #b5e3a6;
+      box-shadow: 0 0 22px rgba(139, 220, 150, .5), inset 0 0 18px rgba(91, 154, 103, .3);
+    }
+
     .inscription {
       position: absolute;
       z-index: 5;
@@ -296,6 +394,25 @@
       font-size: 12px;
     }
 
+    .cross-gate {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border: 1px solid rgba(178, 238, 174, .55);
+      border-radius: 3px;
+      color: #dff2c9;
+      background: rgba(116, 181, 119, .12);
+      cursor: pointer;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .chamber.crossed .completion {
+      border-color: rgba(230, 203, 134, .58);
+    }
+
+    .chamber.crossed .completion strong { color: #efd9a0; }
+
     .actions {
       position: absolute;
       z-index: 6;
@@ -347,8 +464,8 @@
 
     <main>
       <p class="eyebrow">The garden of balance</p>
-      <h1>Forge the jade bridges.</h1>
-      <p class="intro">Several floating jade blocks carry elemental marks and opposing charges. The old inscription awaits a stable pair: <em>“Opposites must meet; only then may the bridge endure.”</em></p>
+      <h1>Cross the broken terrace.</h1>
+      <p class="intro">The terrace ends at an empty gap. Floating jade blocks mark the missing spans, and each pair must carry opposite charges: <em>“Opposites must meet; only then may the bridge endure.”</em></p>
 
       <section class="chamber" id="chamber" aria-label="Polarity garden chamber">
         <div class="chamber-heading">
@@ -356,6 +473,15 @@
           <span class="progress" id="progress" aria-live="polite">0 / 3 stable</span>
         </div>
 
+        <div class="terrace left" aria-hidden="true"></div>
+        <div class="gap" aria-hidden="true"></div>
+        <div class="terrace right" aria-hidden="true"></div>
+        <div class="garden-gate" aria-label="Gate to the next garden section"></div>
+        <div class="bridge-segments" aria-hidden="true">
+          <span class="bridge-segment"></span>
+          <span class="bridge-segment"></span>
+          <span class="bridge-segment"></span>
+        </div>
         <svg class="bridge-layer" id="bridge-layer" aria-hidden="true"></svg>
 
         <button class="block" type="button" data-id="fire" data-polarity="positive" style="left:18%;top:27%" aria-label="Fire jade block, positive polarity">
@@ -378,8 +504,9 @@
         </button>
 
         <div class="completion" role="status">
-          <strong>Stable bridges restored</strong>
-          <span>The chamber has remembered the balance of opposites.</span>
+          <strong>Terrace bridge restored</strong>
+          <span>The complete path is stable. The next garden section is open.</span>
+          <button class="cross-gate" id="cross-gate" type="button">Cross to the next section</button>
         </div>
 
         <p class="inscription" id="inscription" aria-live="polite">Choose a jade block, then touch a block of the opposite polarity.</p>
@@ -397,6 +524,8 @@
       const progress = document.getElementById("progress");
       const blocks = Array.from(document.querySelectorAll(".block"));
       const resetButton = document.getElementById("reset");
+      const crossButton = document.getElementById("cross-gate");
+      const bridgeSegments = Array.from(document.querySelectorAll(".bridge-segment"));
       let selected = null;
       let stableCount = 0;
 
@@ -462,7 +591,8 @@
           selected = null;
           stableCount += 1;
           progress.textContent = `${stableCount} / 3 stable`;
-          inscription.textContent = `Stable connection established. ${stableCount === 3 ? "The chamber is awake." : `${3 - stableCount} bridge${3 - stableCount === 1 ? "" : "s"} remain.`}`;
+          bridgeSegments[stableCount - 1].classList.add("active");
+          inscription.textContent = `Stable connection established. ${stableCount === 3 ? "The entire terrace bridge is operational." : `${3 - stableCount} bridge${3 - stableCount === 1 ? "" : "s"} remain.`}`;
 
           if (stableCount === 3) chamber.classList.add("complete");
         });
@@ -472,10 +602,16 @@
         clearSelection();
         stableCount = 0;
         progress.textContent = "0 / 3 stable";
-        chamber.classList.remove("complete");
+        chamber.classList.remove("complete", "crossed");
         bridgeLayer.replaceChildren();
+        bridgeSegments.forEach((segment) => segment.classList.remove("active"));
         blocks.forEach((block) => block.classList.remove("connected", "selected", "failed"));
         inscription.textContent = "The jade bridges dim. Choose a block to begin again.";
+      });
+
+      crossButton.addEventListener("click", () => {
+        chamber.classList.add("crossed");
+        inscription.textContent = "You cross the restored bridge. The next garden section is unlocked.";
       });
     })();
   </script>
