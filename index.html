@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10241d">
-  <title>The Green Spectrum Chamber</title>
+  <title>The Blue Spectrum Chamber</title>
   <style>
     :root {
       color-scheme: dark;
@@ -14,8 +14,8 @@
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh; color:var(--ink);
-      background:radial-gradient(circle at 50% 18%,rgba(183,244,171,.25),transparent 20rem),
-                 linear-gradient(180deg,#29483e 0%,#18372d 62%,#0d211a 100%);
+      background:radial-gradient(circle at 50% 18%,rgba(126,181,255,.25),transparent 20rem),
+                 linear-gradient(180deg,#263f58 0%,#172e43 62%,#0d1b29 100%);
       font:15px/1.5 Georgia,"Times New Roman",serif;
     }
     button { font:inherit; }
@@ -41,7 +41,7 @@
       position:relative; min-height:600px; overflow:hidden;
       border:1px solid var(--line); border-radius:8px;
       background:
-        radial-gradient(ellipse at 50% 48%,rgba(146,231,150,.16),transparent 35%),
+        radial-gradient(ellipse at 50% 48%,rgba(112,174,255,.18),transparent 35%),
         linear-gradient(180deg,rgba(20,42,35,.94),rgba(11,27,22,.96));
       box-shadow:0 28px 90px rgba(0,0,0,.25);
     }
@@ -54,23 +54,27 @@
 
     .green-beam {
       position:absolute; z-index:2; left:-5%; top:208px; width:42%; height:18px;
-      background:linear-gradient(90deg,transparent,rgba(183,255,178,.08),#bdffb4);
-      filter:drop-shadow(0 0 12px rgba(151,239,148,.75));
+      background:linear-gradient(90deg,transparent,rgba(145,197,255,.08),#9fcaff);
+      filter:drop-shadow(0 0 12px rgba(112,174,255,.75));
       transform:rotate(2deg); transform-origin:right center;
     }
     .prism {
       position:absolute; z-index:5; left:50%; top:136px;
       width:128px; height:148px;
       transform:translateX(-50%);
-      background:linear-gradient(135deg,rgba(191,255,187,.30),rgba(62,125,83,.38) 55%,rgba(24,69,52,.82));
+      background:linear-gradient(135deg,rgba(187,218,255,.32),rgba(62,100,125,.38) 55%,rgba(24,52,69,.82));
       clip-path:polygon(50% 0,100% 88%,88% 100%,12% 100%,0 88%);
-      border:2px solid rgba(181,237,174,.62);
-      filter:drop-shadow(0 0 19px rgba(146,235,153,.42));
+      border:2px solid rgba(174,210,237,.62);
+      filter:drop-shadow(0 0 19px rgba(153,201,235,.42));
     }
     .prism::after {
       content:""; position:absolute; inset:18px 24px 18px;
       border-left:1px solid rgba(222,255,203,.28);
       border-right:1px solid rgba(222,255,203,.18);
+    }
+    .chamber.complete .prism {
+      border-color:#b0d7ff;
+      box-shadow:0 0 28px rgba(112,174,255,.86), inset 0 0 24px rgba(174,216,255,.28);
     }
     .spectrum-fan {
       position:absolute; z-index:3; left:50%; top:174px; width:48%; height:190px;
@@ -133,8 +137,8 @@
       position:absolute; z-index:9; inset:0; width:100%; height:100%; pointer-events:none;
     }
     .bridge {
-      fill:none; stroke:#aaf0a7; stroke-width:7; stroke-linecap:round;
-      filter:drop-shadow(0 0 10px rgba(132,239,149,.95));
+      fill:none; stroke:#a7d1ff; stroke-width:7; stroke-linecap:round;
+      filter:drop-shadow(0 0 10px rgba(112,174,255,.95));
       stroke-dasharray:900; stroke-dashoffset:900;
       animation:drawBridge .9s ease-out forwards;
     }
@@ -202,14 +206,14 @@
   <div class="scene">
     <header class="topbar">
       <div class="brand">The Imperial Garden</div>
-      <div class="chapter">Green spectrum · Chapter IV</div>
+      <div class="chapter">Blue spectrum · Chapter V</div>
     </header>
     <main>
-      <p class="eyebrow">The prism observatory</p>
-      <h1>Read the green absorption signature.</h1>
-      <p class="intro">Green light crosses the central jade prism, revealing a distinctive field of spectral bands. Compare its dark absorption lines with the elemental lock.</p>
+      <p class="eyebrow">The blue prism observatory</p>
+      <h1>Read the blue absorption signature.</h1>
+      <p class="intro">Blue light crosses the central jade prism, revealing an unfamiliar field of spectral bands. Compare its dark absorption lines with the lock near the entrance.</p>
 
-      <section class="chamber" id="chamber" aria-label="Green spectrum prism chamber">
+      <section class="chamber" id="chamber" aria-label="Blue spectrum prism chamber">
         <div class="chamber-heading">
           <span>Elemental lock analysis</span><span class="progress" id="progress" aria-live="polite">Unidentified</span>
         </div>
@@ -224,15 +228,16 @@
           <i class="spectral-ray ray-red"></i>
         </div>
 
-        <p class="inscription" id="inscription" aria-live="polite">Study the missing wavelengths. One elemental signature is imprinted across the green spectrum.</p>
+        <p class="inscription" id="inscription" aria-live="polite">Study the missing wavelengths. One hidden elemental signature is imprinted across the blue spectrum.</p>
 
         <div class="reading">
-          <div class="reading-label"><span>Jade spectroscope reading</span><span>Absorption lines</span></div>
-          <div class="spectral-bar" aria-label="Green spectrum with absorption lines at emerald, blue-green, and yellow">
-            <i class="absorption" style="left:24%" data-signature="emerald"></i>
-            <i class="absorption" style="left:48%" data-signature="emerald"></i>
-            <i class="absorption" style="left:66%" data-signature="emerald"></i>
-            <i class="absorption" style="left:82%" data-signature="emerald"></i>
+          <div class="reading-label"><span>Jade spectroscope reading</span><span>Unfamiliar absorption lines</span></div>
+          <div class="spectral-bar" aria-label="Blue spectrum with distinctive absorption lines at violet, cyan, and green">
+            <i class="absorption" style="left:12%" data-signature="cobalt"></i>
+            <i class="absorption" style="left:29%" data-signature="cobalt"></i>
+            <i class="absorption" style="left:61%" data-signature="cobalt"></i>
+            <i class="absorption" style="left:76%" data-signature="cobalt"></i>
+            <i class="absorption" style="left:88%" data-signature="cobalt"></i>
           </div>
         </div>
 
@@ -243,25 +248,25 @@
           <button class="element-choice" type="button" data-element="helium" aria-label="Helium elemental symbol">
             <strong>He</strong><span>Helium</span>
           </button>
-          <button class="element-choice" type="button" data-element="emerald" aria-label="Emerald elemental symbol">
-            <strong>Em</strong><span>Emerald</span>
+          <button class="element-choice" type="button" data-element="cobalt" aria-label="Cobalt elemental symbol">
+            <strong>Co</strong><span>Cobalt</span>
           </button>
         </div>
 
         <svg class="bridge-layer" id="bridge-layer" aria-hidden="true"></svg>
         <div class="jade-pair" aria-label="Polarity blocks">
-          <button class="jade-block" type="button" data-id="emerald-positive" data-polarity="positive" aria-label="Emerald positive jade block">
-            <span class="polarity">+</span><span class="element">Emerald</span>
+          <button class="jade-block" type="button" data-id="cobalt-positive" data-polarity="positive" aria-label="Cobalt positive jade block">
+            <span class="polarity">+</span><span class="element">Cobalt</span>
           </button>
-          <button class="jade-block" type="button" data-id="emerald-negative" data-polarity="negative" aria-label="Opposite negative jade block">
-            <span class="polarity">−</span><span class="element">Verdant</span>
+          <button class="jade-block" type="button" data-id="cobalt-negative" data-polarity="negative" aria-label="Opposite negative jade block">
+            <span class="polarity">−</span><span class="element">Azure</span>
           </button>
         </div>
 
         <div class="completion" role="status">
-          <strong>Green spectrum challenge complete</strong>
-          <span>The Emerald signature establishes a stable bridge across the chamber.</span>
-          <button id="continue" type="button">Enter the next garden area</button>
+          <strong>Blue spectrum challenge complete</strong>
+          <span>The Cobalt signature activates a stable blue mechanism across the terrace.</span>
+          <button id="continue" type="button">Reveal the terrace passage</button>
         </div>
       </section>
     </main>
@@ -288,7 +293,7 @@
         const path=document.createElementNS("http://www.w3.org/2000/svg","path");
         path.setAttribute("d",`M ${from.x} ${from.y} C ${from.x} ${to.y-55}, ${to.x} ${from.y-55}, ${to.x} ${to.y}`);
         path.setAttribute("class","bridge"+(failed?" failed":""));
-        path.style.stroke=failed?"#df8069":"#aaf0a7";
+        path.style.stroke=failed?"#df8069":"#a7d1ff";
         bridgeLayer.appendChild(path);
       }
       function clearSelected(){
@@ -299,18 +304,18 @@
       choices.forEach((choice)=>{
         choice.addEventListener("click",()=>{
           if(identified||choice.disabled) return;
-          if(choice.dataset.element==="emerald"){
+          if(choice.dataset.element==="cobalt"){
             identified=true;
             choice.classList.add("correct");
             choices.forEach((option)=>option.disabled=true);
             choice.disabled=false;
             document.querySelectorAll(".absorption").forEach((line)=>line.classList.add("active"));
-            progress.textContent="Emerald · Em";
-            inscription.textContent="Emerald identified. The four absorption lines match, and an opposite-polarity Verdant block is required.";
+            progress.textContent="Cobalt · Co";
+            inscription.textContent="Cobalt identified. The five absorption lines match, and an opposite-polarity Azure block is required.";
           }else{
             choice.classList.add("incorrect");
             choice.disabled=true;
-            inscription.textContent="That pattern does not match. Compare the four dark lines against the elemental lock.";
+            inscription.textContent="That pattern does not match. Compare the five dark lines against the elemental lock.";
           }
         });
       });
@@ -337,8 +342,8 @@
           drawLine(selected,block);
           selected.classList.remove("selected");selected.classList.add("connected");
           block.classList.add("connected");clearSelected();
-          progress.textContent="Emerald · Bridge stable";
-          inscription.textContent="The Emerald pair locks into place. A glowing bridge spans the chamber.";
+          progress.textContent="Cobalt · Mechanism stable";
+          inscription.textContent="The Cobalt pair locks into place. The central mechanism begins glowing blue.";
           chamber.classList.add("complete");
         });
       });
@@ -354,7 +359,7 @@
         jadeBlocks.forEach((block)=>block.classList.remove("selected","connected","failed"));
       });
       continueButton.addEventListener("click",()=>{
-        inscription.textContent="The green spectrum challenge is complete. The next garden area is unlocked.";
+        inscription.textContent="The blue spectrum challenge is complete. A passage through the terrace garden is revealed.";
       });
     })();
   </script>
