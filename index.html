@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18">
+  <title>The Jade Spectroscope</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf0d9;
+      --muted: #a9b5a0;
+      --jade: #8dca9b;
+      --jade-dark: #193d35;
+      --gold: #e7c982;
+      --panel: rgba(15, 27, 24, .88);
+      --line: rgba(201, 218, 183, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: #101b18;
+      font: 15px/1.5 Georgia, "Times New Roman", serif;
+    }
+
+    button { font: inherit; }
+
+    .scene {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(10, 20, 19, .12) 0%, rgba(10, 20, 19, .28) 35%, #101b18 100%),
+        radial-gradient(ellipse at 50% 16%, rgba(226, 195, 117, .27), transparent 23%),
+        linear-gradient(180deg, #293d37 0%, #243b32 43%, #172822 72%, #101b18 100%);
+    }
+
+    .scene::before, .scene::after {
+      content: "";
+      position: absolute;
+      inset: 18% -5% 27%;
+      pointer-events: none;
+      opacity: .44;
+      background:
+        linear-gradient(90deg, transparent 4%, #172d27 4.3%, #172d27 5%, transparent 5.3%) 0 0 / 13% 100%,
+        linear-gradient(0deg, transparent 75%, rgba(12, 27, 23, .6) 75.5%, transparent 77%) 0 0 / 100% 100%;
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    }
+
+    .scene::after {
+      inset: auto -5% 22%;
+      height: 24%;
+      opacity: .32;
+      background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(201, 190, 145, .24) 24px 26px);
+      transform: perspective(200px) rotateX(28deg);
+      transform-origin: bottom;
+    }
+
+    .topbar, main, .footer-note { position: relative; z-index: 1; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(20px, 5vw, 72px);
+      border-bottom: 1px solid rgba(226, 232, 210, .12);
+      background: rgba(12, 22, 20, .34);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      color: #e8dfc2;
+      font: 11px/1.2 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .chapter {
+      color: var(--muted);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(32px, 6vh, 68px) 0 45px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 700px;
+      font-size: clamp(35px, 5vw, 58px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 15px 0 30px;
+      color: #c3ccbb;
+      font-size: 16px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--panel);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+      backdrop-filter: blur(12px);
+    }
+
+    .tablet-panel {
+      min-height: 405px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .tablet-heading {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #717a6b;
+      box-shadow: 0 0 0 3px rgba(113, 122, 107, .13);
+    }
+
+    .status.on { color: var(--jade); }
+    .status.on::before {
+      background: #91e0a4;
+      box-shadow: 0 0 10px #8ce19c, 0 0 0 3px rgba(145, 224, 164, .15);
+    }
+
+    .instrument {
+      position: relative;
+      width: min(100%, 520px);
+      height: 268px;
+      margin: 10px auto 4px;
+    }
+
+    .stone {
+      position: absolute;
+      inset: 21px 16% 11px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(183, 218, 167, .52);
+      border-radius: 46% 46% 13px 13px / 28% 28% 12px 12px;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(151, 216, 150, .19), transparent 54%),
+        linear-gradient(145deg, #37694f, #214b3d 56%, #183b33);
+      box-shadow: inset 0 0 30px rgba(10, 24, 19, .55), 0 14px 28px rgba(0, 0, 0, .32);
+    }
+
+    .stone::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(206, 221, 159, .24);
+      border-radius: inherit;
+    }
+
+    .rune {
+      position: absolute;
+      color: rgba(211, 221, 170, .39);
+      font-size: 17px;
+    }
+
+    .rune.one { left: 18%; top: 24%; }
+    .rune.two { right: 18%; top: 24%; }
+    .rune.three { left: 17%; bottom: 23%; }
+    .rune.four { right: 17%; bottom: 23%; }
+
+    .lens {
+      position: absolute;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      border: 2px solid rgba(218, 209, 157, .76);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 237, 191, .36), rgba(58, 103, 70, .46) 52%, rgba(15, 41, 34, .78));
+      box-shadow: 0 0 15px rgba(174, 231, 160, .11), inset 0 0 12px rgba(216, 231, 166, .2);
+      transition: border-color .35s, box-shadow .35s, transform .6s;
+    }
+
+    .lens::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border: 1px solid rgba(226, 226, 180, .75);
+      border-radius: 50%;
+    }
+
+    .lens.sun { top: 44px; left: 50%; transform: translateX(-50%); }
+    .lens.prism { top: 128px; left: 30%; }
+    .lens.slit { top: 128px; right: 30%; }
+
+    .instrument.lens-on .lens {
+      border-color: #b7ecae;
+      box-shadow: 0 0 23px rgba(153, 241, 161, .72), inset 0 0 13px rgba(217, 255, 195, .49);
+    }
+
+    .instrument.prism-on .lens.prism { transform: rotate(45deg); }
+
+    .beam {
+      position: absolute;
+      z-index: 0;
+      opacity: 0;
+      height: 3px;
+      transform-origin: left center;
+      background: #e8d789;
+      box-shadow: 0 0 12px 3px rgba(255, 224, 142, .75);
+      transition: opacity .6s;
+    }
+
+    .beam.sunbeam { top: 99px; left: 50%; width: 76px; transform: rotate(90deg); }
+    .beam.prismbeam { top: 162px; left: 37%; width: 82px; transform: rotate(-24deg); }
+    .beam.slitbeam { top: 162px; right: 37%; width: 82px; transform: rotate(204deg); }
+
+    .instrument.lens-on .sunbeam, .instrument.prism-on .prismbeam,
+    .instrument.slit-on .slitbeam { opacity: .88; }
+
+    .spectrum {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 34px;
+      display: flex;
+      gap: 3px;
+      width: 136px;
+      height: 5px;
+      opacity: 0;
+      transform: translateX(-50%);
+      transition: opacity .7s;
+    }
+
+    .spectrum span { flex: 1; border-radius: 5px; filter: blur(2px); }
+    .spectrum span:nth-child(1) { background: #a775ff; }
+    .spectrum span:nth-child(2) { background: #668dff; }
+    .spectrum span:nth-child(3) { background: #63d8df; }
+    .spectrum span:nth-child(4) { background: #84e98e; }
+    .spectrum span:nth-child(5) { background: #f0df6e; }
+    .spectrum span:nth-child(6) { background: #f69b52; }
+    .spectrum span:nth-child(7) { background: #eb6680; }
+    .instrument.active .spectrum { opacity: 1; box-shadow: 0 0 16px 5px rgba(138, 187, 255, .22); }
+
+    .inscription {
+      max-width: 390px;
+      min-height: 24px;
+      margin: 2px 0 0;
+      color: #d7d2aa;
+      text-align: center;
+      font-size: 14px;
+      font-style: italic;
+      opacity: .78;
+    }
+
+    .controls {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .controls h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 400;
+    }
+
+    .controls > p {
+      margin: 7px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .steps { display: grid; gap: 8px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 8px 10px;
+      border: 1px solid rgba(201, 218, 183, .12);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .025);
+      transition: border-color .2s, background .2s;
+    }
+
+    .step.done {
+      border-color: rgba(141, 202, 155, .4);
+      background: rgba(81, 137, 95, .12);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid rgba(201, 218, 183, .2);
+      border-radius: 50%;
+      color: #c2cbb8;
+      font: 11px Arial, sans-serif;
+    }
+
+    .step.done .step-number {
+      border-color: var(--jade);
+      color: #baf0bd;
+    }
+
+    .step-name { display: block; font-size: 14px; }
+    .step-hint { display: block; color: #9da99c; font-size: 11px; }
+
+    .step button {
+      min-width: 76px;
+      padding: 7px 10px;
+      border: 1px solid rgba(218, 209, 157, .45);
+      border-radius: 3px;
+      color: #e6d7a8;
+      background: rgba(218, 209, 157, .07);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .2s, border-color .2s, opacity .2s;
+    }
+
+    .step button:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(218, 209, 157, .16);
+    }
+
+    .step button:disabled { cursor: default; opacity: .45; }
+    .step.done button { color: var(--jade); border-color: rgba(141, 202, 155, .35); }
+
+    .message {
+      min-height: 36px;
+      margin: auto 0 0;
+      padding-top: 17px;
+      color: #bbc7b6;
+      font-size: 12px;
+    }
+
+    .message.revealed { color: var(--gold); }
+
+    .footer-note {
+      padding: 0 20px 24px;
+      color: rgba(190, 202, 184, .55);
+      text-align: center;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #e7c982;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 18px 20px; }
+      .chapter { max-width: 130px; text-align: right; line-height: 1.5; }
+      .game-grid { grid-template-columns: 1fr; }
+      .tablet-panel { min-height: 360px; padding: 20px; }
+      .instrument { height: 240px; }
+      .stone { inset: 17px 11% 9px; }
+      .lens.prism { left: 26%; }
+      .lens.slit { right: 26%; }
+      .beam.prismbeam { left: 33%; }
+      .beam.slitbeam { right: 33%; }
+      .controls { min-height: 335px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <header class="topbar">
+      <div class="brand">An Imperial Garden</div>
+      <div class="chapter">The jade tablet · Chapter I</div>
+    </header>
+
+    <main>
+      <p class="eyebrow">The threshold</p>
+      <h1>A garden sealed<br>in another age.</h1>
+      <p class="intro">At the entrance, a jade tablet stirs beneath your touch. Beyond it, the stone gate stays silent. An inscription catches the light: <em>“Only the unseen colors remember the way.”</em></p>
+
+      <section class="game-grid" aria-label="Jade spectroscope puzzle">
+        <div class="panel tablet-panel">
+          <div class="tablet-heading">
+            <span>Jade spectroscope</span>
+            <span class="status" id="status" aria-live="polite">Dormant</span>
+          </div>
+
+          <div class="instrument" id="instrument" aria-label="Ancient optical mechanism">
+            <div class="stone">
+              <span class="rune one" aria-hidden="true">✦</span>
+              <span class="rune two" aria-hidden="true">☼</span>
+              <span class="rune three" aria-hidden="true">◇</span>
+              <span class="rune four" aria-hidden="true">⌁</span>
+              <div class="lens sun" aria-hidden="true"></div>
+              <div class="lens prism" aria-hidden="true"></div>
+              <div class="lens slit" aria-hidden="true"></div>
+              <div class="beam sunbeam" aria-hidden="true"></div>
+              <div class="beam prismbeam" aria-hidden="true"></div>
+              <div class="beam slitbeam" aria-hidden="true"></div>
+              <div class="spectrum" aria-label="Violet, blue, cyan, green, yellow, orange, and red light">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="inscription" id="inscription" aria-live="polite">Three parts sleep beneath the stone.</p>
+        </div>
+
+        <aside class="panel controls">
+          <p class="eyebrow">First objective</p>
+          <h2>Wake the instrument</h2>
+          <p>Follow the path of sunlight through the tablet's three linked parts.</p>
+
+          <div class="steps">
+            <div class="step" id="step-1">
+              <span class="step-number">I</span>
+              <span><span class="step-name">Gather the light</span><span class="step-hint">Turn the sun lens</span></span>
+              <button type="button" data-step="1">Align</button>
+            </div>
+            <div class="step" id="step-2">
+              <span class="step-number">II</span>
+              <span><span class="step-name">Split the beam</span><span class="step-hint">Set the jade prism</span></span>
+              <button type="button" data-step="2" disabled>Align</button>
+            </div>
+            <div class="step" id="step-3">
+              <span class="step-number">III</span>
+              <span><span class="step-name">Read the spectrum</span><span class="step-hint">Open the viewing slit</span></span>
+              <button type="button" data-step="3" disabled>Align</button>
+            </div>
+          </div>
+
+          <p class="message" id="message" aria-live="polite">The mechanism waits for sunlight.</p>
+        </aside>
+      </section>
+    </main>
+    <div class="footer-note">Listen closely · The garden is beginning to wake</div>
+  </div>
+
+  <script>
+    (() => {
+      const instrument = document.getElementById("instrument");
+      const status = document.getElementById("status");
+      const inscription = document.getElementById("inscription");
+      const message = document.getElementById("message");
+      const buttons = Array.from(document.querySelectorAll("[data-step]"));
+      let aligned = 0;
+
+      const discoveries = [
+        "A thread of sunlight finds its way inside.",
+        "The jade prism divides the beam into hidden colors.",
+        "The spectrum reveals an inscription: “Where light is made many, the garden remembers.”"
+      ];
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const step = Number(button.dataset.step);
+          if (step !== aligned + 1) return;
+
+          aligned = step;
+          instrument.classList.add(["", "lens-on", "prism-on", "slit-on", "active"][step]);
+          document.getElementById(`step-${step}`).classList.add("done");
+          button.textContent = "Aligned";
+          button.disabled = true;
+          inscription.textContent = discoveries[step - 1];
+          message.textContent = step === 3
+            ? "The tablet is awake. The sealed gate answers with a low, distant murmur."
+            : discoveries[step - 1];
+
+          if (step === 3) {
+            status.textContent = "Awakened";
+            status.classList.add("on");
+            message.classList.add("revealed");
+          } else {
+            buttons[step].disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
